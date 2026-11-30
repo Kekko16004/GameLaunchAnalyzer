@@ -15,8 +15,9 @@ real reviews), for any engine (Unity, Unreal, Godot, custom), in launch/fg/waves
   wNN-limite-beta.md        (optional) what to cut / limit in a free demo or beta
   wNN-sintesi.md            (output, filled after the panel) every row with the issue key and the proposal ID P-wNN-n
 
-Link with game-developer (references/dev-link.md, contract gdl-v4). When the game project has docs/design-review/:
-  - the brief gets a "Da ricontrollare" section filled from docs/design-review/changes-since-wMM.md (the risks the
+Link with game-developer (references/dev-link.md, contracts gdl-v4 and gdl-v5). Its files are read under `.gds/` first, then at the old
+place (docs/design-review/, docs/gates/, GAME_TASKS.md). When the game project has .gds/design-review/ (or the old docs/design-review/):
+  - the brief gets a "Da ricontrollare" section filled from design-review/changes-since-wMM.md (the risks the
     development gates introduced, the design choices they changed); MM = the previous wave;
   - wNN-mappa-gioco.md, wNN-schermate.md, wNN-runs.md start from game-map.md, screen-map.md, runs.md (copied as they are,
     to verify on the code); the screens file always carries the shared ```screens block, the runs use times from the start
@@ -49,12 +50,13 @@ import os
 import re
 import sys
 
+import common
 from common import setup_stdio  # noqa: F401  (importing common already switches stdout/stderr to UTF-8)
 
 PLACEHOLDER = "(da compilare)"
 
 # ---------------------------------------------------------------------------------------------- game-developer link
-REVIEW_DIR = ("docs", "design-review")
+REVIEW_DIR = "design-review"   # .gds/design-review, then the old docs/design-review (common.gds_find)
 REVIEW_SRC = {"mappa-gioco": "game-map.md", "schermate": "screen-map.md", "runs": "runs.md"}
 SHARED_TAGS = ("MORTO", "TOP", "FRUSTRA", "ABBANDONO", "CONFUSO", "SPIRALE")   # + [TROPPA-UI:n] (dev-link.md §9)
 TAG_RX = re.compile(r"\[(?:" + "|".join(SHARED_TAGS) + r"|TROPPA-UI\s*:\s*\d+)\]", re.I)
@@ -68,11 +70,11 @@ def project_root(launch_dir: str, project: str | None = None) -> str:
 
 
 def review_file(root: str, name: str) -> str:
-    return os.path.join(root, *REVIEW_DIR, name)
+    return common.gds_default(root, REVIEW_DIR + "/" + name)
 
 
 def find_changes_since(root: str, n: int, launch_dir: str | None = None) -> str | None:
-    """docs/design-review/changes-since-wMM.md that describes the state judged by wave n: MM = the latest wave before n
+    """design-review/changes-since-wMM.md (.gds/ first, then docs/) that describes the state judged by wave n: MM = the latest wave before n
     found in launch/fg/waves, else n-1. None when the developer side has not written it."""
     prev = n - 1
     if launch_dir:
@@ -141,7 +143,7 @@ def _recheck_section(n: int, root: str | None, launch_dir: str | None) -> str:
     head = "## Da ricontrollare (rischi introdotti dai gate di sviluppo dopo l'ultima ondata)\n"
     p, cs = load_changes_since(root, n, launch_dir) if root else (None, None)
     if not cs:
-        return (head + "> Se il gioco lo sviluppa `game-developer`: prima dell'ondata `gate_link.py since --out docs/design-review/changes-since-wNN.md` "
+        return (head + "> Se il gioco lo sviluppa `game-developer`: prima dell'ondata `gate_link.py since --out .gds/design-review/changes-since-wNN.md` "
                 "e rilancia `wave_kit.py init` su un brief nuovo (o copia qui i rischi). Altrimenti scrivi cosa può essere peggiorato con i cambi fatti, "
                 "o \"niente da ricontrollare\". I tester commentano apposta ogni voce (regola di regressione, `references/dev-link.md` §8).\n"
                 f"{PLACEHOLDER}\n")
@@ -452,7 +454,7 @@ def fname(n: int, kind: str) -> str:
 
 
 def init(launch_dir: str, n: int, date: str | None = None, game: str = "il gioco", project: str | None = None) -> dict:
-    """Write the templates of wave n (never overwrite). With game-developer's docs/design-review/ in the project, the brief
+    """Write the templates of wave n (never overwrite). With game-developer's design-review/ (.gds/ or docs/) in the project, the brief
     gets "Da ricontrollare" from changes-since and map / screens / runs start from the developer's files."""
     date = date or datetime.date.today().isoformat()
     root = project_root(launch_dir, project)
@@ -962,7 +964,7 @@ def main(argv=None):
     pi.add_argument("--date", help="YYYY-MM-DD (default today)")
     pi.add_argument("--game", default="il gioco", help="game name used in the headings")
     pc.add_argument("--json", action="store_true", help="machine-readable output")
-    pf.add_argument("--from", dest="src", help="changes-since .md or the .json of `gate_link.py since --json` (default: found in docs/design-review/)")
+    pf.add_argument("--from", dest="src", help="changes-since .md or the .json of `gate_link.py since --json` (default: found in .gds/design-review/, then docs/design-review/)")
     pf.add_argument("--write", help="wave JSON to complete: appends the missing fixes, never removes or edits one")
     a = ap.parse_args(argv)
     if a.wave < 1:
@@ -988,7 +990,7 @@ def main(argv=None):
         root = project_root(a.launch_dir, a.project)
         src, fx = fixes_from(root, a.wave, a.launch_dir, a.src)
         if not src:
-            print("Nessun file changes-since in docs/design-review/: niente da copiare (chiedi `gate_link.py since` o scrivi i fixes a mano).")
+            print("Nessun file changes-since in .gds/design-review/ (né in docs/design-review/): niente da copiare (chiedi `gate_link.py since` o scrivi i fixes a mano).")
             return 0
         if a.write:
             added = merge_fixes(a.write, fx)

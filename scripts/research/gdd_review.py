@@ -87,8 +87,8 @@ STATUS_WORD = {"da_decidere": "○ da decidere", "accettata": "✓ accettata", "
 VERDICTS = ("forte", "promettente", "fragile", "da ripensare")
 PID = re.compile(r"^P-GDD-\d+$")
 FLOP_SIM_WARN = 0.6        # a flop case sharing >= 60% of its blamed factors (and >= 2 of them) is a close look-alike
-BASIS_CANDIDATES = ("docs/design-review/game-map.md", "docs/design-review/screen-map.md", "docs/design-review/runs.md", "GAME_TASKS.md",
-                    "GAME_CONTEXT.md")
+BASIS_CANDIDATES = ("design-review/game-map.md", "design-review/screen-map.md", "design-review/runs.md", "GAME_TASKS.md",
+                    "GAME_CONTEXT.md")   # read under .gds/ first, then at the old place (contract gdl-v5)
 
 
 # ---------------------------------------------------------------------------------------------------- io
@@ -145,10 +145,14 @@ def project_root(launch_dir: str) -> str:
 
 def detect_basis(root: str) -> list[str]:
     """What the game really does today: design-review maps, task registry, gates with a header, the latest wave maps."""
-    out = [p for p in BASIS_CANDIDATES if os.path.exists(os.path.join(root, *p.split("/")))]
-    gates = sorted(glob.glob(os.path.join(root, "docs", "gates", "*.md")))
+    out = []
+    for p in BASIS_CANDIDATES:
+        f = common.gds_find(root, p)
+        if f:
+            out.append(os.path.relpath(f, root).replace(os.sep, "/"))
+    gates = common.gds_glob(root, "gates", "*.md")
     if gates:
-        out.append("docs/gates/ (%d gate)" % len(gates))
+        out.append("%s/ (%d gate)" % (os.path.relpath(os.path.dirname(gates[0]), root).replace(os.sep, "/"), len(gates)))
     maps = sorted(glob.glob(os.path.join(root, "launch", "fg", "waves", "w*-mappa-gioco.md")))
     if maps:
         out.append("launch/fg/waves/" + os.path.basename(maps[-1]))

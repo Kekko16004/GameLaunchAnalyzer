@@ -332,7 +332,7 @@ Regole:
 5. **Pre-lancio** e dopo ogni grande aggiornamento di contenuto.
 
 Procedura (modalità **Ondata**, o parte di **Aggiornamento**):
-1. Chiedi all'utente cosa è cambiato, oppure rilevalo (diff del codice, nuova build, nuovi asset) e scrivilo in `fixes` collegandolo alle chiavi dei problemi. Con game-developer lo dice `docs/design-review/changes-since-wMM.md` (gate nuovi, chiavi toccate, rischi da ricontrollare, cosa provare): leggilo per primo, `fixes` da lì (`wave_kit.py fixes`), le righe `owner_try` dei gate diventano righe 👤 "prova…" nella TODO.
+1. Chiedi all'utente cosa è cambiato, oppure rilevalo (diff del codice, nuova build, nuovi asset) e scrivilo in `fixes` collegandolo alle chiavi dei problemi. Con game-developer lo dice `.gds/design-review/changes-since-wMM.md` (vecchi progetti: `docs/design-review/`) (gate nuovi, chiavi toccate, rischi da ricontrollare, cosa provare): leggilo per primo, `fixes` da lì (`wave_kit.py fixes`), le righe `owner_try` dei gate diventano righe 👤 "prova…" nella TODO.
 2. **Stesso roster, stesse schede, stessa giuria.** Rigenera con `roster.py` solo se serve più campione: i nuovi ID (`A-28`…) restano segnati come "nuovi" e il delta li esclude dal confronto a parità di tester.
 3. **Passo 0 rifatto sullo stato attuale** (`wave_kit.py init`, poi `check` tutto ✅) e pacchetto di evidenze **solo con lo stato attuale** (anti-ancoraggio: niente critiche vecchie, niente elenco di fix). Le ondate precedenti si leggono **dopo** aver scritto i giudizi, solo per il delta.
 4. Esegui i Passi 2-6 (nel dibattito aggiungi un round sul cosa è cambiato, solo dopo i giudizi indipendenti).

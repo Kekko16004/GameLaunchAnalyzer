@@ -123,7 +123,7 @@ registra ogni voto come previsione [STIMA] in `launch/predictions.json` (`predic
 
 Quando il gioco esiste già in parte (prototipo, alpha, metà del GDD costruita), cambiare costa di più e il GDD da solo non basta: si giudica **quello che il gioco fa davvero oggi**.
 
-- `init --stage sviluppo` trova da solo la base (`basis`): `docs/design-review/game-map.md` e `screen-map.md`, `runs.md`, `GAME_TASKS.md`, i gate in `docs/gates/`, l'ultima mappa del gioco delle ondate (`launch/fg/waves/w*-mappa-gioco.md`). Leggila tutta prima della pagella; `check` pretende `basis` non vuoto e avvisa se un file non c'è.
+- `init --stage sviluppo` trova da solo la base (`basis`): `.gds/design-review/game-map.md` e `screen-map.md`, `runs.md`, `.gds/GAME_TASKS.md`, i gate in `.gds/gates/` (prima `.gds/`, poi il vecchio posto in `docs/` o alla radice), l'ultima mappa del gioco delle ondate (`launch/fg/waves/w*-mappa-gioco.md`). Leggila tutta prima della pagella; `check` pretende `basis` non vuoto e avvisa se un file non c'è.
 - La pagella giudica il gioco com'è (foto, run, gate), non le promesse: dove il GDD promette e il gioco non mostra, il voto è quello del gioco e la differenza va in `weak_spots`.
 - Ogni proposta ha `kind`: **`taglio`** (togliere ciò che costa e le recensioni del genere non premiano: la prima da cercare a metà sviluppo, con `scope_calc.py` come prova), **`rinforzo`** (spingere ciò che già funziona e si vede), **`cambio`** (rifare una parte). Il quadrante vale come sempre; il livello 3 a metà sviluppo va proposto solo se i dati dicono che la strada attuale non regge, con il costo vero di ciò che si butta in `loses`.
 - Con `game-developer` il passaggio è lo stesso (§8): le accettate le applica il dev.

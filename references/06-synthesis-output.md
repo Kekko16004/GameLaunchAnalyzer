@@ -167,7 +167,7 @@ I problemi segnalati all'inizio non restano fermi: cambiano a ogni ondata **e a 
 | `non_problema` | il proprietario non lo considera un problema | Già deciso |
 **Campi del gate di sviluppo (con `game-developer`, `dev-link.md` §6.3).** Dopo un gate il dev lancia `gate_link.py apply-status --write`, che è l'unico modo in cui scrive in questo file: chiavi chiuse → `"status": "risolto"`, chiavi da confermare → `"da_verificare"`, e a tutte e due aggiunge
 ```json
- "ui-chaos": {"status": "risolto", "note": "Gate 57 (2026-10-19): Scheda Stasera. · nota di prima", "gate": "docs/gates/57-stasera.md", "resolved": "2026-10-19"}
+ "ui-chaos": {"status": "risolto", "note": "Gate 57 (2026-10-19): Scheda Stasera. · nota di prima", "gate": ".gds/gates/57-stasera.md", "resolved": "2026-10-19"}
 ```
 - `gate`: percorso del gate di sviluppo che ha toccato la chiave (è un gate di **sviluppo**, non il cancello 0/A/B/C, che sta nel JSON dell'ondata come `issues[].gate`);
 - `resolved`: data del gate che l'ha chiusa (solo con `risolto`).
@@ -175,7 +175,7 @@ I problemi segnalati all'inizio non restano fermi: cambiano a ogni ondata **e a 
 - **Approvata** (`dev-link.md` §5.2): la chiave passa a `in_lavorazione` con `todo_track.py approve` (sotto, `TODO.md`), nota "Approvata dal proprietario il DATA (P-wNN-n)."
 - **Ricomparsa** (`dev-link.md` §8): una chiave `risolto` che i tester citano di nuovo torna `aperto`, nota in testa "Ricomparso dopo il gate NN (ondata wNN)." (NN = il gate scritto in `gate`); `gate` e `resolved` restano. Nella sintesi: "ricomparso dopo il gate NN".
 - **Nata da un gate**: un problema nuovo causato da un gate entra come chiave **nuova** (`aperto`), con `"from_gate_dev": NN` nel JSON dell'ondata; nota "Nato col gate NN."; nella sintesi "nato col gate NN" (anche `STATUS.html` lo mostra).
-- **`fixes` del JSON dell'ondata**: si riempiono dal blocco `fixes` di `docs/design-review/changes-since-wNN.md` **così com'è** (`issue`, `what`), con `gate_dev` (numero del gate di sviluppo, preso dalla tabella dello stesso file) o, da `gate_link.py since --json`, anche `status` (`risolto` / `da_verificare`): `wave_kit.py fixes --launch-dir launch --wave N --write <json>` aggiunge quelli che mancano e non toglie né cambia quelli scritti a mano. `fg_waves.py` li valida e `STATUS.html` mostra "gate di sviluppo NN" accanto alla correzione.
+- **`fixes` del JSON dell'ondata**: si riempiono dal blocco `fixes` di `.gds/design-review/changes-since-wNN.md` (o `docs/design-review/`) **così com'è** (`issue`, `what`), con `gate_dev` (numero del gate di sviluppo, preso dalla tabella dello stesso file) o, da `gate_link.py since --json`, anche `status` (`risolto` / `da_verificare`): `wave_kit.py fixes --launch-dir launch --wave N --write <json>` aggiunge quelli che mancano e non toglie né cambia quelli scritti a mano. `fg_waves.py` li valida e `STATUS.html` mostra "gate di sviluppo NN" accanto alla correzione.
 
 Una criticità che i tester segnalano e che **non è nel file** compare come **"Da decidere"** e resta tra le cose da fare adesso. Ovunque compaiano criticità (ondata per ondata, per cancello, evoluzione, grafico "Critiche da affrontare adesso", ondate del focus group, rischi del verdetto, righe della matrice di convergenza e delle altre tabelle dei documenti, temi delle recensioni reali) la pagina mostra la decisione come etichetta con icona e nota, e separa **Da fare adesso** da **Già deciso** (chiuso, si apre con un clic). Le domande e risposte ("criticità aperte più gravi") seguono le stesse decisioni.
 

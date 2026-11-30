@@ -200,6 +200,69 @@ def parse_count(s) -> int | None:
         return None
 
 
+# ---------------------------------------------------------------- game-developer files in a game project (contract gdl-v5)
+# game-developer keeps its working files under `.gds/` (gates, design-review, lint, GAME_TASKS.md, ...). Old projects keep them at the old
+# place (docs/<name>/ for the folders below, the root for the rest): read `.gds/` first, then fall back. GDD.md, DECISIONI.md and launch/
+# stay at the root. This skill never writes into the game project.
+GDS_DIR = ".gds"
+GDS_DOCS = ("gates", "lint", "progress", "tests", "perf", "bench", "design-review", "screens", "design", "engine-issues", "engine-inbox",
+            "store", "telemetry", "scene-map.md", "playtest.md")
+CONTRACT_VERSIONS = ("gdl-v4", "gdl-v5")   # the dev-link.md contract versions this skill accepts
+
+
+def _gds_norm(rel: str) -> str:
+    r = (rel or "").replace("\\", "/").strip("/")
+    for pre in (GDS_DIR + "/", "docs/"):
+        if r.startswith(pre):
+            r = r[len(pre):]
+    return r
+
+
+def gds_candidates(root: str, rel: str) -> list[str]:
+    """[new place, old place] (absolute) of a game-developer file or folder given as `gates`, `GAME_TASKS.md`, `design-review/game-map.md`..."""
+    r = _gds_norm(rel)
+    old = "docs/" + r if r.split("/", 1)[0] in GDS_DOCS else r
+    return [os.path.join(root, GDS_DIR, *r.split("/")), os.path.join(root, *old.split("/"))]
+
+
+def gds_find(root: str, rel: str) -> str | None:
+    """The existing path of REL: under .gds/ first, then the old place; None when neither exists."""
+    return next((p for p in gds_candidates(root, rel) if os.path.exists(p)), None)
+
+
+def gds_default(root: str, rel: str) -> str:
+    """Where REL would be (for messages): the existing one, else the new place under .gds/."""
+    return gds_find(root, rel) or gds_candidates(root, rel)[0]
+
+
+def gds_listdir(root: str, rel: str) -> list[str]:
+    """Names in the folder REL from both places (a name in .gds/ hides the same name at the old place), sorted."""
+    names = set()
+    for p in gds_candidates(root, rel):
+        if os.path.isdir(p):
+            names.update(os.listdir(p))
+    return sorted(names)
+
+
+def gds_glob(root: str, rel_dir: str, pattern: str) -> list[str]:
+    """Files matching PATTERN in the folder REL_DIR from both places (absolute paths, .gds/ wins on the same name), sorted by name."""
+    import fnmatch
+    out = {}
+    for p in reversed(gds_candidates(root, rel_dir)):   # old first, so .gds/ overwrites
+        if os.path.isdir(p):
+            for n in os.listdir(p):
+                if fnmatch.fnmatch(n, pattern) and os.path.isfile(os.path.join(p, n)):
+                    out[n] = os.path.join(p, n)
+    return [out[n] for n in sorted(out)]
+
+
+def contract_ok(a: str | None, b: str | None) -> bool | None:
+    """Do two `contract:` values go together? Equal, or both in CONTRACT_VERSIONS (gdl-v4 and gdl-v5); None when one is unknown."""
+    if not (a and b):
+        return None
+    return a == b or (a in CONTRACT_VERSIONS and b in CONTRACT_VERSIONS)
+
+
 # ---------------------------------------------------------------- user folder and private keys
 def user_dir(*parts: str) -> str:
     """The skill's per-user data folder (~/.game-launch-strategist, or $GLS_HOME): datasets, calibration, keys file.

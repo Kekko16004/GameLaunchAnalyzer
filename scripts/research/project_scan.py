@@ -9,10 +9,10 @@ game". This scan reads the disk (read-only, nothing is written unless you pass -
                 engine-specific facts (plugins, render pipeline, scenes, Steamworks, MCP plugin enabled, GameDeveloperSkill files)
   docs          the Markdown/text files that explain the game, ranked (CLAUDE.md, AGENTS.md, GDD, GAME_CONTEXT, GAME_TASKS, README,
                 roadmap, TODO...), with their first heading, so you read the right ones first
-  artifacts     what other skills left behind: GDD.md (locked?), GAME_CONTEXT.md, GAME_TASKS.md (done/open), docs/gates, ASSET-LEDGER.md,
-                screenshots/000-index.md, and this skill's own launch/ (STATUS.md, status.json)
+  artifacts     what other skills left behind: GDD.md (locked?), GAME_CONTEXT.md, GAME_TASKS.md (done/open), gates, ASSET-LEDGER.md,
+                screenshots/000-index.md (game-developer's files are read under `.gds/` first, then at the old place: contract gdl-v5), and this skill's own launch/ (STATUS.md, status.json)
   dev_link      the game-developer contract (references/dev-link.md): mode linked / launch-only / solo (same rule as
-                game-developer's `gate_link.py detect`), DECISIONI.md (D-NNN count), docs/design-review/ (game-map, screen-map,
+                game-developer's `gate_link.py detect`), DECISIONI.md (D-NNN count), design-review/ (game-map, screen-map,
                 runs, changes-since-wNN, "aggiornata al gate NN"), gates with the machine-readable header (last number, date,
                 status), gate plans plan-wNN.md, and whether the two copies of the contract carry the same `contract:` version
   steam / itch  steam_appid.txt, vdf files, Steamworks plugin or package, .itch.toml
@@ -74,7 +74,7 @@ def walk(root: str, max_depth: int):
     base = root.count(os.sep)
     for d, dirs, files in os.walk(root):
         depth = d.count(os.sep) - base
-        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not (x.startswith(".") and x not in (".claude", ".cursor", ".vscode", ".kilocode"))] if depth < max_depth else []
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not (x.startswith(".") and x not in (".claude", ".cursor", ".vscode", ".kilocode", ".gds"))] if depth < max_depth else []
         yield d, dirs, files
 
 
@@ -261,18 +261,21 @@ def artifacts(root: str) -> dict:
     gdd = read(j("GDD.md"), 200000)
     if gdd:
         out["gdd"] = dict(path="GDD.md", locked=bool(re.search(r"(?mi)^\W*status\W*:?\s*\W*locked|status:\s*locked", gdd)), heading=first_heading(gdd))
-    tasks = read(j("GAME_TASKS.md"), 400000)
+    rel_of = lambda p: os.path.relpath(p, root).replace(os.sep, "/")
+    tp = common.gds_find(root, "GAME_TASKS.md")   # .gds/GAME_TASKS.md first, then the old root place (contract gdl-v5)
+    tasks = read(tp, 400000) if tp else ""
     if tasks:
-        out["game_tasks"] = dict(path="GAME_TASKS.md", done=len(re.findall(r"\[x\]", tasks, re.I)), open=len(re.findall(r"\[ \]", tasks)), blocked=len(re.findall(r"\[!\]", tasks)))
-    for name, key in (("GAME_CONTEXT.md", "game_context"), ("ASSET-LEDGER.md", "asset_ledger"), ("art/reference/BOARD.md", "art_board"), ("screenshots/000-index.md", "screenshot_index"), ("docs/scene-map.md", "scene_map"), ("docs/playtest.md", "playtest")):
-        if os.path.exists(j(*name.split("/"))):
-            out[key] = dict(path=name)
-    gates = sorted(glob.glob(j("docs", "gates", "*.md")))
+        out["game_tasks"] = dict(path=rel_of(tp), done=len(re.findall(r"\[x\]", tasks, re.I)), open=len(re.findall(r"\[ \]", tasks)), blocked=len(re.findall(r"\[!\]", tasks)))
+    for name, key in (("GAME_CONTEXT.md", "game_context"), ("ASSET-LEDGER.md", "asset_ledger"), ("art/reference/BOARD.md", "art_board"), ("screenshots/000-index.md", "screenshot_index"), ("scene-map.md", "scene_map"), ("playtest.md", "playtest")):
+        fp = common.gds_find(root, name)
+        if fp:
+            out[key] = dict(path=rel_of(fp))
+    gates = common.gds_glob(root, "gates", "*.md")
     if gates:
         out["gates"] = [os.path.basename(g) for g in gates][:40]
-    lint = j("docs", "lint", "scene-lint.json")
-    if os.path.exists(lint):
-        out["scene_lint"] = dict(path="docs/lint/scene-lint.json", issues=(re.search(r'"issues"\s*:\s*(\d+)', read(lint)) or [None, None])[1])
+    lint = common.gds_find(root, "lint/scene-lint.json")
+    if lint:
+        out["scene_lint"] = dict(path=rel_of(lint), issues=(re.search(r'"issues"\s*:\s*(\d+)', read(lint)) or [None, None])[1])
     ls = j("launch")
     if os.path.isdir(ls):
         st = {}
@@ -324,21 +327,22 @@ def dev_link(root: str) -> dict:
     dev = _skill_installed("game-developer")
     out = dict(mode="linked" if launch and strategist else "launch-only" if launch else "solo", launch_dir=launch,
                strategist_skill=bool(strategist), dev_skill=bool(dev),
-               dev_work=any(os.path.exists(j(*x.split("/"))) for x in ("docs/gates", "GAME_TASKS.md", "DECISIONI.md")))
+               dev_work=any(common.gds_find(root, x) for x in ("gates", "GAME_TASKS.md", "DECISIONI.md")))
     dec = read(j("DECISIONI.md"), 400000)
     if dec:
         ids = re.findall(r"(?m)^\s*(?:\|\s*|[-*]\s*\**)(D-\d{2,})\b", dec)
         out["decisions"] = dict(path="DECISIONI.md", count=len(set(ids)), last=max(ids, key=lambda x: int(x[2:])) if ids else None)
-    rd = j("docs", "design-review")
-    if os.path.isdir(rd):
-        files = sorted(os.listdir(rd))
+    rd = common.gds_find(root, "design-review")
+    if rd and os.path.isdir(rd):
+        files = common.gds_listdir(root, "design-review")   # .gds/design-review and the old docs/design-review together
         cs = sorted((f for f in files if re.match(r"changes-since-w\d+\.md$", f)), key=lambda f: int(re.search(r"\d+", f).group(0)))
-        gm = re.search(r"aggiornat[ao]\s+al\s+gate\s+(\d+)", read(j("docs", "design-review", "game-map.md"), 3000), re.I)
-        out["design_review"] = dict(path="docs/design-review/", game_map="game-map.md" in files, screen_map="screen-map.md" in files,
+        gmp = common.gds_find(root, "design-review/game-map.md")
+        gm = re.search(r"aggiornat[ao]\s+al\s+gate\s+(\d+)", read(gmp, 3000) if gmp else "", re.I)
+        out["design_review"] = dict(path=rel_of(rd) + "/", game_map="game-map.md" in files, screen_map="screen-map.md" in files,
                                     runs="runs.md" in files, changes_since=cs, latest_changes_since=cs[-1] if cs else None,
                                     map_gate=int(gm.group(1)) if gm else None)
     heads = []
-    for g in glob.glob(j("docs", "gates", "*.md")):
+    for g in common.gds_glob(root, "gates", "*.md"):
         h = _gate_header(g)
         if h:
             heads.append(dict(gate=int(h["gate"]), date=h.get("date"), status=h.get("status"), title=h.get("title"),
@@ -347,13 +351,13 @@ def dev_link(root: str) -> dict:
         last = max(heads, key=lambda h: h["gate"])
         out["gates_with_header"] = dict(count=len(heads), last=last["gate"], last_date=last["date"], last_status=last["status"],
                                         last_title=last["title"], last_file=last["file"])
-    plans = sorted(os.path.basename(p) for p in glob.glob(j("docs", "gates", "plan-w*.md")))
+    plans = sorted(os.path.basename(p) for p in common.gds_glob(root, "gates", "plan-w*.md"))
     if plans:
         out["gate_plans"] = plans
     ours = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "references", "dev-link.md")
     theirs = os.path.join(dev, "references", "launch-link.md") if dev else None
     cv = dict(ours=_contract_version(ours), theirs=_contract_version(theirs))
-    cv["match"] = None if not (cv["ours"] and cv["theirs"]) else cv["ours"] == cv["theirs"]
+    cv["match"] = common.contract_ok(cv["ours"], cv["theirs"])   # gdl-v4 and gdl-v5 are both accepted
     out["contract"] = cv
     return out
 
@@ -479,7 +483,7 @@ def to_md(r: dict) -> str:
             L.append("- piani dei gate: " + ", ".join(dl["gate_plans"]))
         if dl.get("design_review"):
             d = dl["design_review"]
-            L.append(f"- `docs/design-review/`: mappa {'sì' if d['game_map'] else 'no'}" + (f" (gate {d['map_gate']})" if d.get("map_gate") else "")
+            L.append(f"- `{d['path']}`: mappa {'sì' if d['game_map'] else 'no'}" + (f" (gate {d['map_gate']})" if d.get("map_gate") else "")
                      + f", schermate {'sì' if d['screen_map'] else 'no'}, run {'sì' if d['runs'] else 'no'}, changes-since: {d['latest_changes_since'] or 'nessuno'}")
         c = dl.get("contract") or {}
         if c.get("match") is False:

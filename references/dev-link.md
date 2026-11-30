@@ -1,8 +1,8 @@
 # Contratto game-developer ⇄ game-launch-strategist
 
-contract: gdl-v4 · 2026-11-07
+contract: gdl-v5 · 2026-11-30 (v5: i file del dev sono in `.gds/`: `.gds/gates/`, `.gds/design-review/`, `.gds/GAME_TASKS.md`; nei progetti vecchi `docs/gates/`, `docs/design-review/`, `GAME_TASKS.md` alla radice: chi legge prova prima `.gds/`, poi il posto vecchio. `GDD.md`, `DECISIONI.md` e `launch/` restano alla radice)
 
-> **Documento condiviso.** Questo stesso testo, identico, sta in `game-developer/references/launch-link.md` e in `game-launch-strategist/references/dev-link.md`. Si cambia in tutte e due le copie insieme, alzando la versione (`gdl-v4`…). Se all'avvio le due righe `contract:` non coincidono, la skill lo dice al proprietario una volta e segue la regola più prudente delle due.
+> **Documento condiviso.** Questo stesso testo, identico, sta in `game-developer/references/launch-link.md` e in `game-launch-strategist/references/dev-link.md`. Si cambia in tutte e due le copie insieme, alzando la versione (`gdl-v5`…). Se all'avvio le due righe `contract:` non coincidono, la skill lo dice al proprietario una volta e segue la regola più prudente delle due.
 > I percorsi sono relativi alla radice del progetto del gioco; gli script si indicano con la cartella della skill (`<game-developer>/scripts/…`, `<launch>/scripts/research/…`).
 
 Le due skill sono **complete da sole**. Insieme si passano il lavoro con file su disco, sempre gli stessi, in formati fissi. Nessuna delle due ha bisogno della chat dell'altra.
@@ -14,7 +14,7 @@ Le due skill sono **complete da sole**. Insieme si passano il lavoro con file su
 | skill launch installata | `~/.claude/skills/game-launch-strategist/SKILL.md` o `~/.agents/skills/game-launch-strategist/SKILL.md` |
 | skill dev installata | `~/.claude/skills/game-developer/SKILL.md` o `~/.agents/skills/game-developer/SKILL.md` |
 | lavoro launch nel progetto | cartella `launch/` (`issue_status.json`, `TODO.md`, `fg/waves/`) |
-| lavoro dev nel progetto | `docs/gates/`, `GAME_TASKS.md`, `DECISIONI.md` |
+| lavoro dev nel progetto | `.gds/gates/`, `GAME_TASKS.md`, `DECISIONI.md` |
 
 `python <game-developer>/scripts/gate_link.py --project . detect` stampa `linked` / `launch-only` / `solo`.
 
@@ -22,7 +22,7 @@ Le due skill sono **complete da sole**. Insieme si passano il lavoro con file su
 |---|---|---|
 | **Insieme** (`linked`) | tutto questo contratto | tutto questo contratto |
 | **Solo sviluppo** (niente `launch/`) | decisioni solo da `DECISIONI.md`; il lavoro arriva dal proprietario (note, giro di prova) invece che dalle ondate; i gate hanno lo stesso header con `closes: [nessuno: niente launch]`; design review fatta da sé (`references/design-review.md`) | — |
-| **Launch senza skill dev** (`launch/` c'è, la skill dev no, o il gioco lo fa un'altra persona) | — | legge `docs/gates/*.md` com'è scritto (header se c'è, altrimenti il testo); costruisce mappa, schermate e run dal codice da sé (`wave_kit.py`); non scrive mai nel progetto del gioco |
+| **Launch senza skill dev** (`launch/` c'è, la skill dev no, o il gioco lo fa un'altra persona) | — | legge `.gds/gates/*.md` com'è scritto (header se c'è, altrimenti il testo); costruisce mappa, schermate e run dal codice da sé (`wave_kit.py`); non scrive mai nel progetto del gioco |
 | **Dev senza skill launch** (`launch/` c'è, la skill no) | legge i file di `launch/`; aggiorna `issue_status.json` con `gate_link.py apply-status`; spunta `TODO.md` a mano nello stesso formato (`[x]` + `· fatto il DATA (da 🤖, gate NN)`) | — |
 
 Nessuna skill installa o lancia l'altra senza chiedere. Se manca, si dice in una riga cosa si perde ("senza la skill launch niente focus group né pagina di stato") e si va avanti.
@@ -31,7 +31,7 @@ Nessuna skill installa o lancia l'altra senza chiedere. Se manca, si dice in una
 
 | Parola | Vuol dire | Dove |
 |---|---|---|
-| **gate di sviluppo** | un blocco di lavoro chiuso sul gioco, numerato | `docs/gates/NN-slug.md` (dev) |
+| **gate di sviluppo** | un blocco di lavoro chiuso sul gioco, numerato | `.gds/gates/NN-slug.md` (dev) |
 | **cancello** | Go/No-Go del lancio (0, A, B, C) | `launch/status.json`; nel JSON dell'ondata è il campo `gate` |
 | `gate_dev` | il numero di un gate di sviluppo quando compare nei file del lancio | `fixes`, chiavi nuove nate da un gate |
 | **chiave** | nome stabile di una criticità, uguale in tutte le ondate | `launch/issue_status.json`, JSON delle ondate |
@@ -50,8 +50,8 @@ Nessuna skill installa o lancia l'altra senza chiedere. Se manca, si dice in una
 | `launch/gdd-review.md`, `launch/_raw/gdd_review.json` (revisione dell'idea e del GDD) | launch (`gdd_review.py`) | dev | dev: niente; applica le proposte accettate a `GDD.md` (§10) |
 | `launch/trailer/<v>/recording-brief.md` e `.json` (riprese del trailer) | launch (`trailer_kit.py build`) | dev | dev: niente; registra nel gioco con i suoi strumenti e chiude con un suo gate |
 | `DECISIONI.md`, `GDD.md`, `GAME_TASKS.md`, `GAME_CONTEXT.md` | dev | launch | launch: niente |
-| `docs/gates/**` (gate e `plan-wNN.md`) | dev | launch | launch: niente |
-| `docs/design-review/**` (mappa, schermate, run, `changes-since-wNN.md`) | dev | launch | launch: niente (le copia e le verifica nei suoi `wNN-*`) |
+| `.gds/gates/**` (gate e `plan-wNN.md`) | dev | launch | launch: niente |
+| `.gds/design-review/**` (mappa, schermate, run, `changes-since-wNN.md`) | dev | launch | launch: niente (le copia e le verifica nei suoi `wNN-*`) |
 | codice, scene, asset, build del gioco | dev | launch (sola lettura) | launch: mai |
 | memoria del client (decisioni ricordate) | la chat principale | tutte e due | — |
 
@@ -82,7 +82,7 @@ Un file dell'altra skill cambiato mentre ci lavori = fermati e dillo, non unire 
 Una qualsiasi di queste, con data: la chiave è `in_lavorazione` in `issue_status.json`; la riga 🤖 della TODO ha `ok del proprietario AAAA-MM-GG`; `00-intenzioni.md` la registra come decisa; il proprietario l'ha detto nella chat del dev (→ riga in `DECISIONI.md`). Una proposta non approvata non diventa lavoro: si mostra al proprietario in una riga.
 
 ### 5.3 Cosa ne fa il dev
-1. **Piano dei gate** `docs/gates/plan-wNN.md` (`templates/gate-plan.md`): **un gate = un blocco coerente** (stesse schermate o stesso sistema, provabile insieme in una sessione di gioco, di solito 3-15 h), **in ordine** (prima le regressioni nate da gate precedenti, poi impatto per ora, poi dipendenze), **con le ore**, le chiavi, la fonte dell'approvazione e i rischi da tenere d'occhio. Quello che aspetta va in "In attesa".
+1. **Piano dei gate** `.gds/gates/plan-wNN.md` (`templates/gate-plan.md`): **un gate = un blocco coerente** (stesse schermate o stesso sistema, provabile insieme in una sessione di gioco, di solito 3-15 h), **in ordine** (prima le regressioni nate da gate precedenti, poi impatto per ora, poi dipendenze), **con le ore**, le chiavi, la fonte dell'approvazione e i rischi da tenere d'occhio. Quello che aspetta va in "In attesa".
 2. Task in `GAME_TASKS.md` con `Note: fg:wNN key:<chiave>[,<chiave>] gate:NN`.
 3. **Design review "prima"** (mappa, schermate, run a tempi) se è più vecchia dell'ultimo gate; poi il gate; poi la review "dopo" (`references/design-review.md`).
 
@@ -90,34 +90,34 @@ Una qualsiasi di queste, con data: la chiave è `in_lavorazione` in `issue_statu
 
 ### 6.1 I passi, sempre in quest'ordine
 ```bash
-python <game-developer>/scripts/gate_link.py --project . check docs/gates/NN-slug.md          # header valido, foto su disco, chiavi vere
-python <game-developer>/scripts/gate_link.py --project . apply-status docs/gates/NN-slug.md --write
-python <game-developer>/scripts/gate_link.py --project . todo docs/gates/NN-slug.md --run      # todo_track.py done --by claude --note "gate NN"
-python <game-developer>/scripts/design_review.py screens docs/design-review/screen-map.md      # se il gate ha toccato schermate/menu/negozio
+python <game-developer>/scripts/gate_link.py --project . check .gds/gates/NN-slug.md          # header valido, foto su disco, chiavi vere
+python <game-developer>/scripts/gate_link.py --project . apply-status .gds/gates/NN-slug.md --write
+python <game-developer>/scripts/gate_link.py --project . todo .gds/gates/NN-slug.md --run      # todo_track.py done --by claude --note "gate NN"
+python <game-developer>/scripts/design_review.py screens .gds/design-review/screen-map.md      # se il gate ha toccato schermate/menu/negozio
 ```
 Prima della prossima ondata (o quando il launch la prepara):
 ```bash
-python <game-developer>/scripts/gate_link.py --project . since --out docs/design-review/changes-since-wNN.md
+python <game-developer>/scripts/gate_link.py --project . since --out .gds/design-review/changes-since-wNN.md
 ```
 Il launch poi rigenera `STATUS.html` (è suo). Il dev non lancia mai gli script del launch tranne `todo_track.py done` e `gdd_review.py pending` (sola lettura, §10).
 
 ### 6.2 Cosa legge il launch come "stato attuale"
-- `docs/design-review/changes-since-wNN.md`: gate nuovi, chiavi toccate, **rischi da ricontrollare**, scelte di design cambiate, cosa provare; il blocco `fixes` va **così com'è** nel JSON dell'ondata.
-- `docs/design-review/game-map.md`, `screen-map.md`, `runs.md` ("aggiornata al gate NN"): base per `wNN-mappa-gioco.md`, `wNN-schermate.md`, `wNN-runs.md` (si copiano e si verificano sul codice, si cita il gate).
+- `.gds/design-review/changes-since-wNN.md`: gate nuovi, chiavi toccate, **rischi da ricontrollare**, scelte di design cambiate, cosa provare; il blocco `fixes` va **così com'è** nel JSON dell'ondata.
+- `.gds/design-review/game-map.md`, `screen-map.md`, `runs.md` ("aggiornata al gate NN"): base per `wNN-mappa-gioco.md`, `wNN-schermate.md`, `wNN-runs.md` (si copiano e si verificano sul codice, si cita il gate).
 - `owner_try` di ogni gate → righe 👤 "prova…" nella TODO (le aggiunge il launch).
 
 ### 6.3 Regole su `issue_status.json` (lato dev)
-`apply-status` fa solo questo: chiavi in `closes` → `status: risolto`, `resolved: <data del gate>`; chiavi in `verify` → `status: da_verificare`; a tutte e due `gate: docs/gates/NN-slug.md` e in testa alla `note` "Gate NN (data): titolo. · " (la nota vecchia resta). Non tocca mai chiavi `accettato` / `non_problema` / `pianificato` / `sospeso`, non crea chiavi nuove (le crea il launch con l'ondata), non chiude niente da un gate che non è PASS. Fa una copia `.bak` prima di scrivere.
+`apply-status` fa solo questo: chiavi in `closes` → `status: risolto`, `resolved: <data del gate>`; chiavi in `verify` → `status: da_verificare`; a tutte e due `gate: .gds/gates/NN-slug.md` e in testa alla `note` "Gate NN (data): titolo. · " (la nota vecchia resta). Non tocca mai chiavi `accettato` / `non_problema` / `pianificato` / `sospeso`, non crea chiavi nuove (le crea il launch con l'ondata), non chiude niente da un gate che non è PASS. Fa una copia `.bak` prima di scrivere.
 
 ### 6.4 Dati di test reale e catture (qualsiasi motore)
-- **Telemetria** (opt-in del giocatore, kit di playtest): `docs/playtest/telemetry.json` scritto da `<game-developer>/scripts/telemetry_report.py` (sessioni, tempo di gioco, dove si smette, morti per zona e causa, tempo al primo obiettivo, zone mai visitate). Per il launch è **test reale**: va con le critiche reali, **mai** mescolata con quelle del focus group simulato; cita la data e il numero di sessioni. Niente telemetria = si dice, non si stima.
-- **Catture per store e trailer**: ogni cartella `captures/<nome>/` ha `manifest.json`; ogni file ha `produced: real-play | seed:<n> | debug-spawn:<regola> | staged:<cosa>`. Allo store vanno solo `real-play` / `seed`; una `staged` solo con ok del proprietario (riga in `DECISIONI.md`). Nucleon: `ncli.py capture plan.json` (in Play vero, regole non toccate); Unity: lo strumento di cattura del blocco E.
+- **Telemetria** (opt-in del giocatore, kit di playtest): `.gds/playtest/telemetry.json` scritto da `<game-developer>/scripts/telemetry_report.py` (sessioni, tempo di gioco, dove si smette, morti per zona e causa, tempo al primo obiettivo, zone mai visitate). Per il launch è **test reale**: va con le critiche reali, **mai** mescolata con quelle del focus group simulato; cita la data e il numero di sessioni. Niente telemetria = si dice, non si stima.
+- **Catture per store e trailer**: ogni cartella `.gds/captures/<nome>/` ha `manifest.json`; ogni file ha `produced: real-play | seed:<n> | debug-spawn:<regola> | staged:<cosa>`. Allo store vanno solo `real-play` / `seed`; una `staged` solo con ok del proprietario (riga in `DECISIONI.md`). Nucleon: `ncli.py capture plan.json` (in Play vero, regole non toccate); Unity: lo strumento di cattura del blocco E.
 - **Prestazioni**: la riga `perf:` del gate (p95 contro `1000/targetFps`, sulla GPU vera) è il dato da usare per i requisiti della pagina store e per i rischi di recensione ("gira male"); `perf: skipped: software renderer` = dato mancante, non "va bene".
 - Il launch legge questi file in sola lettura (§3) e non li rigenera.
 
 ## 7. Header dei gate di sviluppo (formato fisso, leggibile da macchina)
 
-In testa a `docs/gates/NN-slug.md`, tra due righe `---` (modello: `game-developer/templates/gate.md`). Valori su una riga, liste `[a, b]` o righe `  - voce`. Dove non c'è niente: `nessuno: <motivo>` (mai vuoto).
+In testa a `.gds/gates/NN-slug.md`, tra due righe `---` (modello: `game-developer/templates/gate.md`). Valori su una riga, liste `[a, b]` o righe `  - voce`. Dove non c'è niente: `nessuno: <motivo>` (mai vuoto).
 
 | Chiave | Tipo | Regola |
 |---|---|---|
@@ -151,7 +151,7 @@ Il corpo resta libero (sezioni per punto, misure prima/dopo, file, dubbi) ma dev
 
 ## 9. Vocabolario comune per mappa, schermate e run
 
-Le due skill scrivono questi file nello stesso formato, così `design_review.py` legge sia `docs/design-review/*` sia `launch/fg/waves/wNN-*`:
+Le due skill scrivono questi file nello stesso formato, così `design_review.py` legge sia `.gds/design-review/*` sia `launch/fg/waves/wNN-*`:
 - **Schermate:** tabella (schermata e file · come ci arrivi · quando · il gioco te lo dice? · voto **evidente / trovabile / nascosta**) **più** un blocco ` ```screens ` con `root:`, `screen: Nome | file | hidden-ok: motivo` e righe `A -> B : come`.
 - **Run a tempi:** un titolo `## ` per run, righe di tabella che iniziano con il tempo dall'inizio della run (`m:ss` o `m:ss-m:ss`), e i segni `[MORTO]` `[TOP]` `[FRUSTRA]` `[ABBANDONO]` `[CONFUSO]` `[TROPPA-UI:n]` `[SPIRALE]`.
 - **Etichette:** **[FATTO]** letto nel codice o misurato · **[STIMA]** · **[OPINIONE]** · **[DA VERIFICARE]** · **SIMULATO** in testa a ogni file del panel.

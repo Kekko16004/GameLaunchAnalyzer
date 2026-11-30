@@ -214,7 +214,7 @@ def freshness(root: str, kit_path: str | None = None) -> dict:
             pass
     if wd and max(wd) > kit_date.isoformat():
         newer.append(("ultima ondata del focus group", max(wd)))
-    gates = glob.glob(os.path.join(os.path.dirname(os.path.abspath(root)), "docs", "gates", "*.md"))
+    gates = common.gds_glob(os.path.dirname(os.path.abspath(root)), "gates", "*.md")   # .gds/gates, then the old docs/gates
     if gates:
         g = max(gates, key=os.path.getmtime)
         gd = dt.date.fromtimestamp(os.path.getmtime(g)).isoformat()
