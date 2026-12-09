@@ -11,6 +11,10 @@
    "note": "Casi da r/IndieGameWishlist, r/IndieDev, r/SoloDevelopment, r/gamemarketing, r/gamedev (677 post letti, RSS 2026-11-02/03; commenti e punteggi da Arctic Shift il 2026-11-03). tier=factored: almeno 2 tra numeri nel tempo, azioni datate, salto legato a un'azione, pagina Steam verificabile; tier=anecdotal: fuori dalle statistiche. Numeri dei post = [DA VERIFICARE] auto-dichiarati; steam.* e verified.* = [FATTO] con data.",
    "factored": 168,
    "anecdotal": 89
+  },
+  "lummox_2026_12_06": {
+   "doc": "references/11-prezzo-feature-e-percorso.md",
+   "note": "5 record secondhand dall'articolo di Lummox (X, 2026-12-06): letti il 2026-12-09 con api.fxtwitter.com; numeri auto-dichiarati dagli sviluppatori e riferiti da un terzo, [DA VERIFICARE]. Id con prefisso lummox-."
   }
  },
  "records": [
@@ -29488,6 +29492,101 @@
     "subreddit": "IndieGameWishlist",
     "label": "[FATTO] Arctic Shift (archivio Reddit), consultato il 2026-11-03; il punteggio è quello archiviato, può essere salito dopo"
    }
+  },
+  {
+   "date": "",
+   "source_url": "https://x.com/Lummox_eth/status/2129540587586007484",
+   "source_kind": "x_article",
+   "source_date": "2026-12-06",
+   "checked": "2026-12-09",
+   "confidence": "self_reported",
+   "numbers_label": "[DA VERIFICARE] riferiti da terzi: sintesi di Lummox (articolo su X) di rapporti dello sviluppatore, non linkati nell'articolo; auto-dichiarati, non verificati",
+   "id": "lummox-only-way-is-down-launch",
+   "game": "Only Way is Down",
+   "genres": [
+    "platformer",
+    "cat"
+   ],
+   "event": "launch",
+   "price_usd": 9.99,
+   "sales_total": 8656,
+   "net_after_steam_usd": 41000,
+   "net_per_copy_usd_reported": 4.74,
+   "outcome_note": "Piattaforma gatto, 9,99 $ di listino: 8.656 copie dopo i rimborsi e circa 41.000 $ dopo la quota di Steam in circa dieci mesi = circa 4,74 $ tenuti per copia (47% del listino), prima dei costi dello sviluppatore. 8.656 x prezzo di listino darebbe circa 86.473 $: la stima \"copie x prezzo\" sbaglia di oltre il doppio."
+  },
+  {
+   "date": "",
+   "source_url": "https://x.com/Lummox_eth/status/2129540587586007484",
+   "source_kind": "x_article",
+   "source_date": "2026-12-06",
+   "checked": "2026-12-09",
+   "confidence": "self_reported",
+   "numbers_label": "[DA VERIFICARE] riferiti da terzi: sintesi di Lummox (articolo su X) di rapporti dello sviluppatore, non linkati nell'articolo; auto-dichiarati, non verificati",
+   "id": "lummox-only-way-is-down-next-fest",
+   "game": "Only Way is Down",
+   "genres": [
+    "platformer",
+    "cat"
+   ],
+   "event": "next_fest",
+   "fest_gain": 4100,
+   "what_they_did": [
+    "demo lasciata online dopo il festival (contenuto da giocare per i creator)"
+   ],
+   "outcome_note": "Circa 4.100 wishlist durante il Next Fest, secondo lo sviluppatore (come riportato da Lummox); wishlist prima/dopo non riportate, per questo il caso non entra in `bench`."
+  },
+  {
+   "date": "",
+   "source_url": "https://x.com/Lummox_eth/status/2129540587586007484",
+   "source_kind": "x_article",
+   "source_date": "2026-12-06",
+   "checked": "2026-12-09",
+   "confidence": "self_reported",
+   "numbers_label": "[DA VERIFICARE] riferiti da terzi: sintesi di Lummox (articolo su X) di rapporti dello sviluppatore, non linkati nell'articolo; auto-dichiarati, non verificati",
+   "id": "lummox-biggleboss-incident-launch",
+   "game": "The Biggleboss Incident",
+   "genres": [
+    "point-and-click",
+    "2d"
+   ],
+   "event": "launch",
+   "team_size": 1,
+   "wishlists_at_launch": 3500,
+   "sales_first_month": 793,
+   "outcome_note": "Sviluppo in solitaria. Primo mese su Steam: 793 copie, 11.035 $ lordi; la prima settimana da sola 8.638 $ (circa 78% del lordo del mese). I 16.075 $ che si citano includono 5.040 $ dall'App Store. Devlog da anni, circa 9.600 iscritti YouTube, 3.500 wishlist al lancio: la prima settimana aveva una lunga rincorsa."
+  },
+  {
+   "date": "",
+   "source_url": "https://x.com/Lummox_eth/status/2129540587586007484",
+   "source_kind": "x_article",
+   "source_date": "2026-12-06",
+   "checked": "2026-12-09",
+   "confidence": "self_reported",
+   "numbers_label": "[DA VERIFICARE] riferiti da terzi: sintesi di Lummox (articolo su X) di rapporti dello sviluppatore, non linkati nell'articolo; auto-dichiarati, non verificati",
+   "id": "lummox-crypt-robbery-launch",
+   "game": "Crypt Robbery",
+   "genres": [
+    "horror",
+    "3d"
+   ],
+   "event": "launch",
+   "period_days": 120,
+   "sales_total": 101,
+   "outcome_note": "Piccolo horror 3D: 101 copie a pagamento e 443 $ lordi in quattro mesi (165 unita' contando regali e chiavi gratuite). Rimborsi 18%, durata mediana di gioco 25 minuti. Lo sviluppatore pensa che il trailer desse atmosfera ma pochi appigli; i numeri non dicono perche' ogni giocatore ha rimborsato."
+  },
+  {
+   "date": "",
+   "source_url": "https://x.com/Lummox_eth/status/2129540587586007484",
+   "source_kind": "x_article",
+   "source_date": "2026-12-06",
+   "checked": "2026-12-09",
+   "confidence": "self_reported",
+   "numbers_label": "[DA VERIFICARE] riferiti da terzi: sintesi di Lummox (articolo su X) di rapporti dello sviluppatore, non linkati nell'articolo; auto-dichiarati, non verificati",
+   "id": "lummox-little-ghosties-early-access",
+   "game": "Little Ghosties",
+   "event": "early_access",
+   "team_size": 1,
+   "outcome_note": "Sviluppo in solitaria, primo mese di Early Access: 9.555 GBP lordi e circa 3.780 GBP di profitto stimato dopo quota Steam, tasse e altri costi (circa 40%), con la contabilita' dello sviluppatore. Valuta in sterline, non in dollari."
   }
  ],
  "benchmarks": [

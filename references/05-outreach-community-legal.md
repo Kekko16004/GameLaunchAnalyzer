@@ -71,7 +71,8 @@ Output: **`launch/07-community.md`**.
   5. **Eventi di telemetria**: inizio e fine sessione, durata, morte o fallimento, punto di abbandono, seconda sessione.
    6. **Prima del test** fissa soglie, popolazione, criteri di esclusione e finestra di ritorno spontaneo. Non scartare chi abbandona presto: è proprio il segnale da misurare. Riporta eventuali sessioni tecnicamente non misurabili separatamente. Una data prenotata non è un esito; applica il contratto Gate B in `02-audit-platform-pricing.md`.
    7. **Come confrontare** i risultati con la matrice 7.3: cosa si è osservato sulla build, con quanti giocatori e per quanto tempo? Solo questa prova propria può confermare o ridimensionare il rischio del panel; se il campione è insufficiente l'esito resta aperto.
-  8. **Consenso e privacy**: dichiara cosa raccogli e perché, chiedi consenso per telemetria e registrazioni, conserva il minimo.
+  8. **Prima del Gate B**: 5 persone una alla volta (stessa consegna, annota il primo momento di decisione, dove esitano, se ripartono da sole) e una **prova su macchina pulita** (installa da Steam, avvia, finisci, esci, riavvia; ID della build in ogni segnalazione). Sono 5 sessioni per trovare un intoppo che si ripete, **non** il Gate B: `references/11-prezzo-feature-e-percorso.md` §2.
+  9. **Consenso e privacy**: dichiara cosa raccogli e perché, chiedi consenso per telemetria e registrazioni, conserva il minimo.
 
 ---
 

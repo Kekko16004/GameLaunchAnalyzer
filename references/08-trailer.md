@@ -109,6 +109,8 @@ Controlla: primo taglio ≤ 3 s (verticale ≤ 2 s), durata ±10 %, inquadratura
 
 **Criterio dai flop: trailer con azione entro 3 s.** Il gioco che gira (non logo, non intro, non sviluppatore davanti allo schermo) deve comparire entro i primi 3 secondi (verticale 2 s) e il gancio deve capirsi senza audio. Da guardare a mano sul foglio dei fotogrammi 0/2/5 s: se a 3 s non si vede ancora cosa fa il giocatore, il trailer non passa, anche se il primo taglio è nei tempi. Fonte: `references/09-reddit-casi.md`, 19 thread di flop su 57 accusano il trailer, 15 su 57 il gancio poco chiaro (2026-11-03); è la voce FC01 di `social_content.py flopcheck`. Nella rubrica del focus group non è una settima dimensione: pesa dentro "chiarezza" (peso alzato il 2026-11-03, `scripts/research/data/rubric_weights.json`).
 
+**Prova con una persona vera (8 secondi).** Una clip di 8 secondi con una decisione e il suo esito, mandata **senza didascalia** a qualcuno che non conosce il progetto: «cosa ha appena fatto il giocatore?». Se risponde con l'ambientazione («un horror industriale») hai comunicato un luogo; se descrive l'azione hai un gioco. Dettagli in `references/11-prezzo-feature-e-percorso.md` §3.
+
 **Panel di spettatori alla cieca** (simulato, stesso metodo calibrato del focus group, `04-focus-group.md` 7.0b-7.0e):
 ```bash
 python3 <skill>/scripts/research/trailer_kit.py panel init --spec launch/trailer/<v>/trailer.json --render <render.mp4> --out-dir launch/trailer/<v>/panel

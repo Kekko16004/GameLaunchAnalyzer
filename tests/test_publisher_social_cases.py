@@ -126,6 +126,13 @@ assert "n totale: 182; n di fascia: non noto" in txt and "dati insufficienti" in
 assert "non conosciamo la causa" in txt and "il problema è la pagina" not in txt
 seed = cs.load(None, "")
 assert seed["records"] and all(r.get("source_url", "").startswith("http") for r in seed["records"]) and seed["benchmarks"]
+lum = {r["id"]: r for r in seed["records"] if r["id"].startswith("lummox-")}
+assert len(lum) == 5 and all("DA VERIFICARE" in r["numbers_label"] and r["source_date"] == "2026-12-06" and r["confidence"] == "self_reported" for r in lum.values())
+assert lum["lummox-only-way-is-down-launch"]["sales_total"] == 8656 and lum["lummox-only-way-is-down-launch"]["net_per_copy_usd_reported"] == 4.74
+assert round(41000 / 8656, 2) == 4.74 and lum["lummox-only-way-is-down-next-fest"]["fest_gain"] == 4100
+assert all(r["id"] not in cs.bench(seed["records"], [], 2000)["records"] for r in lum.values())        # no wishlists before/after: never in the Next Fest medians
+tab_all = cs.stage_table([dict(id="a", game="NO_WL", event="launch", source_url="u"), dict(id="b", game="WITH_WL", event="launch", wishlists_at_launch=5000, source_url="u")], None)
+assert tab_all[2].startswith("| WITH_WL") and tab_all[3].startswith("| NO_WL")                           # unknown wishlists sort last, not as zero
 for edge, left, right in [(1000, 322, 1006), (10000, 1006, 5215)]:
     lo, hi = [cs.bench([], seed["benchmarks"], i) for i in (edge - 1, edge)]
     assert [r["survey"]["median_gain"] for r in (lo, hi)] == [left, right]   # published data unchanged

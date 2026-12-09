@@ -29,6 +29,14 @@ No wishlist or price is required: a missing price suppresses revenue estimates, 
   python calc_econ.py --calibration --tier B -o launch/_raw/econ.json
   python calc_econ.py --price 7.99 --wishlists 1000,3000,8000 --conv 0.1,0.2,0.3 --calibration --tier B
 
+Feature priced in copies (optional): --feature NAME=HOURS[:CASH] (repeatable) says how many extra copies a feature must sell to pay for
+itself: (hours x hourly rate + cash) / net per copy, rounded up. The hourly rate is --hourly (or --feature-hourly). Net per copy comes from
+--price and the rates above, or is given with --net-per-copy (a planning input; after launch replace it with real receipts / copies kept
+over the same period). It is the price of a choice, not a sales target for the project. Count the WHOLE job, also the time spent
+generating, debugging and wiring a change made with an assistant.
+  python calc_econ.py --price 9.99 --hourly 20 --feature co-op=100 --feature "DLC=40:500" --net-per-copy 4.20
+  (co-op at 100 h x 20 = 2,000 -> 477 copies at 4.20)
+
 Defaults (all adjustable): steam-cut 0.30, vat-share 0.10 (blended average of prices that include VAT and
 prices that do not), refund 0.06, avg-discount 0.15 (launch discount and sales over year 1), local-tax 0.
 """
@@ -41,7 +49,7 @@ from common import load_json, log, write_json
 
 DEFAULTS = dict(steam_cut=0.30, vat_share=0.10, refund=0.06, avg_discount=0.15, local_tax=0.0, costs=None,
                 hours=None, hourly=None, partners=None, conv=[0.10, 0.20, 0.30], wishlists=[], currency="EUR",
-                ea_price=None, full_price=None, ea_first_month=0.35, full_vs_ea=0.40)
+                ea_price=None, full_price=None, ea_first_month=0.35, full_vs_ea=0.40, features=[], feature_hourly=None, net_per_copy=None)
 NAMES = ["pessimistico", "base", "ottimistico"]
 
 
@@ -72,6 +80,41 @@ def breakeven(cost, net):
 
 def profit(revenue, cost):
     return round(revenue - cost, 2) if revenue is not None and cost is not None else None
+
+
+def parse_feature(text: str) -> dict:
+    """'co-op=100' or 'DLC=40:500' (name=hours[:cash]) -> dict(name, hours, cash)."""
+    name, _, rest = str(text).rpartition("=")
+    hours, _, cash = rest.partition(":")
+    try:
+        return dict(name=name.strip() or "feature", hours=float(hours), cash=float(cash) if cash.strip() else 0.0)
+    except ValueError:
+        raise SystemExit(f"--feature wants NAME=HOURS[:CASH], got {text!r}")
+
+
+def feature_costs(c: dict, net, hourly) -> tuple[list[dict], str | None]:
+    """Copies each feature must sell to pay for itself: ceil((hours x rate + cash) / net). Net is the planning input --net-per-copy or the
+    net per copy of the price chain. A rate missing for a feature with hours leaves the cost and the copies 'n/d' (never zero)."""
+    override = optional_number(c, "net_per_copy")
+    if override == 0:
+        raise SystemExit("net_per_copy must be > 0")
+    used, source = (override, "ipotesi data") if override is not None else (net, "prezzo e aliquote" if net is not None else None)
+    rate_h = optional_number(c, "feature_hourly")
+    rate_h = rate_h if rate_h is not None else hourly
+    rows = []
+    for f in c.get("features") or []:
+        f = parse_feature(f) if isinstance(f, str) else dict(f)
+        hours, cash = float(f.get("hours") or 0), float(f.get("cash") or 0)
+        if not (math.isfinite(hours) and math.isfinite(cash)) or hours < 0 or cash < 0:
+            raise SystemExit("feature hours and cash must be finite and non-negative")
+        time_cost = hours * rate_h if rate_h is not None else (0.0 if hours == 0 else None)
+        total = time_cost + cash if time_cost is not None else None
+        row = dict(name=f.get("name") or "feature", hours=hours, hourly=rate_h, cash=cash, time_cost=round(time_cost, 2) if time_cost is not None else None,
+                   total=round(total, 2) if total is not None else None, net_per_copy=round(used, 2) if used is not None else None, copies=breakeven(total, used))
+        row["copies_if_net_30pct_lower"] = breakeven(total, used * 0.7) if used is not None else None
+        row["copies_if_net_30pct_higher"] = breakeven(total, used * 1.3) if used is not None else None
+        rows.append(row)
+    return rows, source
 
 
 def compute(c: dict) -> dict:
@@ -126,6 +169,8 @@ def compute(c: dict) -> dict:
         if price is None and c.get("full_price") is None:
             raise SystemExit("Early Access needs --full-price or --price for the 1.0 comparison")
         out["early_access"] = early_access(c, r, out)
+    if c.get("features"):
+        out["features"], out["features_net_source"] = feature_costs(c, net, hourly)
     if c.get("calibration_data"):
         out["calibrated"] = calibrated(c, out)
     return out
@@ -222,6 +267,16 @@ def md(o: dict) -> str:
     if o["sensitivity"]:
         L += ["", "## Sensibilità", "", "| Caso | Netto per copia | Copie break-even |", "|---|---|---|"]
         L += [f"| {s['case']} | {s['net_per_copy']:.2f} | {amount(s['breakeven_copies'])} |" for s in o["sensitivity"]]
+    if o.get("features"):
+        L += ["", "## Quanto costa una feature, in copie", "",
+              "Copie in più che la feature deve far vendere per ripagarsi: (ore × tariffa + spese) / netto per copia, arrotondato per eccesso. "
+              f"Netto per copia usato: {amount(o['features'][0]['net_per_copy'], 2)} (da: {o.get('features_net_source') or 'n/d'}); dopo l'uscita sostituiscilo con gli incassi veri diviso le copie tenute nello stesso periodo. "
+              "Conta tutto il lavoro, anche il tempo per generare, correggere e collegare nell'editor una modifica fatta con un assistente. "
+              "È il prezzo di una scelta, non un obiettivo di vendita del progetto.", "",
+              "| Feature | Ore | Tariffa | Spese | Costo totale | Copie in più | Se il netto scende del 30% | Se sale del 30% |", "|---|---|---|---|---|---|---|---|"]
+        L += [f"| {x['name']} | {amount(x['hours'])} | {amount(x['hourly'], 2)} | {amount(x['cash'])} | {amount(x['total'])} | **{amount(x['copies'])}** | "
+              f"{amount(x['copies_if_net_30pct_lower'])} | {amount(x['copies_if_net_30pct_higher'])} |" for x in o["features"]]
+        L += ["", "Prima di dire sì: i giocatori hanno rigiocato la versione attuale? Qualcuno l'ha chiesta da solo? Cosa comprerebbero con le stesse ore?"]
     ea = o.get("early_access")
     if ea:
         L += ["", "## Accesso anticipato (Early Access) e poi 1.0", "",
@@ -264,6 +319,9 @@ def main():
     ap.add_argument("--full-price", dest="full_price", type=float, help="price at 1.0 (default --price)")
     ap.add_argument("--ea-first-month", dest="ea_first_month", help="share of year-1 copies sold in the EA launch month (default 0.35)")
     ap.add_argument("--full-vs-ea", dest="full_vs_ea", help="1.0 launch month revenue as a share of the EA launch month (default 0.40)")
+    ap.add_argument("--feature", dest="features", action="append", metavar="NAME=HOURS[:CASH]", help="price a feature in copies (repeatable): hours and optional cash cost")
+    ap.add_argument("--feature-hourly", dest="feature_hourly", type=float, help="hourly rate for the features (default --hourly)")
+    ap.add_argument("--net-per-copy", dest="net_per_copy", type=float, help="net per copy as a planning input (default: from --price and the rates)")
     ap.add_argument("--calibration", nargs="?", const="auto", help="real-market base rates (default path ~/.game-launch-strategist/calibration.json)")
     ap.add_argument("--tier", help="tier of the game in the calibration (A/B/C, default B)"); ap.add_argument("--genre", help="genre bucket of the calibration, e.g. casual")
     ap.add_argument("-o", "--out", help="JSON output (also read by wl_track.py and status_page.py)"); ap.add_argument("--md", help="Markdown output file")

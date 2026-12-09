@@ -38,7 +38,7 @@ Beyond the phases, the skill ships tools that turn guesses into reproducible num
 - **Step-by-step calendar.** `calendar.md` lists the steps in order, split into phases, each marked 👤 (you) or 🤖 (Claude) with a due date; `plan_steps.py` tells you what is next and ticks what is done.
 - **Copy-ready store pages.** `store_kit.json` holds the Steam and itch.io pages (fields, long description with the exact places for photos and GIFs, ordered tags, screenshots, capsules, settings, checklist); `store_kit.py` checks and exports them.
 - **"If... then" plans.** `metrics_track.py` follows the numbers you record (itch views and downloads, demo, Discord...) against scenarios with thresholds, diagnosis and actions, for example "one week on itch went badly". `wl_track.py` does the same for wishlists and the pre-mortem tripwires; `watchlist.py` follows comparables and competitors and warns when one releases in your launch window.
-- **Economics.** `calc_econ.py`: gross to net, break-even and three scenarios from stated assumptions.
+- **Economics.** `calc_econ.py`: gross to net, break-even and three scenarios from stated assumptions; `--feature NAME=HOURS[:CASH]` prices a feature in copies (100 hours of co-op at 20/hour and 4.20 net per copy = 477 extra copies). Sales cases reported by third parties (Lummox, 2026-12-06) are labelled as such in `case_studies.json`.
 - **Status page.** `status_page.py` builds one HTML file (verdict, decision profile, steps, charts, gates, store pages with Copy buttons, contingencies, competitors) for partners or a publisher. The skill never publishes it by itself.
 
 Run the offline tests with `python tests/run_all.py`.
@@ -108,6 +108,7 @@ references/
   playbooks.md                21 genre playbooks + default thresholds
   00-intervista.md            phase 0A: multi-round intention interview, advice, decision log
   07-contingenze.md           phase 7C: "if... then" plans, metrics, variable matrix
+  11-prezzo-feature-e-percorso.md  feature priced in copies, playtest > demo > Next Fest sequence, 8-second clip test, reported sales cases
 scripts/research/             research, planning and monitoring tools (see its README)
 tests/                        offline tests (python tests/run_all.py)
 commands/                     slash command (Gemini CLI)

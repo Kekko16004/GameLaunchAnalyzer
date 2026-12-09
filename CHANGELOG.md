@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-09: price a feature in copies, the playtest > demo > Next Fest sequence, reported sales cases (Lummox article)
+
+Source: Lummox, "From Claude Code to Steam: How I'd Build a Small Indie Game", X article of 2026-12-06 (https://x.com/Lummox_eth/status/2129540587586007484), read on 2026-12-09 through api.fxtwitter.com. The article's prompts and code are image blocks the API does not return, so only the surrounding text was used.
+
+### Added
+- **`calc_econ.py --feature NAME=HOURS[:CASH]`** (repeatable, with `--feature-hourly` and `--net-per-copy`): extra copies a feature must sell to pay for itself, `ceil((hours x rate + cash) / net per copy)`, also at net -30% / +30%. The net comes from the price chain or from a stated planning input; a missing rate or net gives n/d, never zero. New section "Quanto costa una feature, in copie" in the Markdown and `features` in `econ.json`. Worked example from the article: 100 h of co-op at 20/h and 4.20 net per copy = 477 copies. It is the price of a choice, not a sales target (rule 15).
+- **`references/11-prezzo-feature-e-percorso.md`**: the feature calculator and how to read it (three questions to the owner, net per copy as an assumption until real receipts, count all the assistant's work, units are not receipts); the sequence persona > clean machine > Steam Playtest > public demo > Next Fest with the test ticket (build ID in every report) and what each step proves; the 8-second clip test; the prompt workflow of the article as a table; four sales cases with what each teaches and its limit.
+- **`data/case_studies.json`**: 5 records `lummox-*` (Only Way is Down launch and Next Fest, The Biggleboss Incident, Crypt Robbery, Little Ghosties), all `self_reported`, labelled "[DA VERIFICARE] riferiti da terzi" with source URL, source date 2026-12-06 and check date 2026-12-09. They have no wishlists before/after, so they never enter the Next Fest medians of `bench`.
+- Pointers in `SKILL.md` (reference table, Mirata rows, `calc_econ.py` row), `02-audit-platform-pricing.md` (3d-bis, break-even), `05-outreach-community-legal.md` (Phase 9, step before Gate B), `08-trailer.md` (section G), both READMEs.
+- Tests: feature copies in `tests/test_roster_waves_econ_wl.py`; the lummox records and the sort fix in `tests/test_publisher_social_cases.py`.
+
+### Changed
+- `case_studies.py stage_table`: records with no wishlist number now sort last instead of first (an unknown was counted as zero).
+
 ## 2026-11-07 (2): Revisione GDD — cuore del gioco, metà sviluppo, scope, flop simili, ancore vere, previsioni
 
 ### Added

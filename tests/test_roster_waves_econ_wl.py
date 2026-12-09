@@ -57,6 +57,24 @@ try: calc_econ.compute({**calc_econ.DEFAULTS, "price": 0}); raise AssertionError
 except SystemExit: pass
 print("econ ok: net per copy", o["net_per_copy"])
 
+# ---- feature priced in copies: (hours x rate + cash) / net, rounded up (worked example of the Lummox article, 2026-12-06: 100 h at 20 -> 477 copies at 4.20)
+f = calc_econ.compute({**calc_econ.DEFAULTS, "hourly": 20, "net_per_copy": 4.20, "features": ["co-op=100", "DLC=40:500", dict(name="art", hours=0, cash=300)]})
+assert [x["copies"] for x in f["features"]] == [477, 310, 72] and f["features"][0]["total"] == 2000 and f["features_net_source"] == "ipotesi data"
+assert [x["copies_if_net_30pct_lower"] for x in f["features"]][:1] == [681] and f["features"][0]["copies_if_net_30pct_higher"] == 367
+assert calc_econ.compute({**calc_econ.DEFAULTS, "net_per_copy": 3.0, "hourly": 20, "features": ["x=300"]})["features"][0]["copies"] == 2000   # 6,000 / 3
+pf = calc_econ.compute({**calc_econ.DEFAULTS, "price": 9.99, "hourly": 20, "features": ["co-op=100"]})                                        # net from the price chain
+assert pf["features"][0]["net_per_copy"] == pf["net_per_copy"] and pf["features_net_source"] == "prezzo e aliquote"
+nr = calc_econ.compute({**calc_econ.DEFAULTS, "features": ["co-op=100"]})                                                                    # no rate, no net: n/d, never zero
+assert nr["features"][0]["copies"] is None and nr["features"][0]["total"] is None
+assert "Quanto costa una feature, in copie" in calc_econ.md(f) and "**477**" in calc_econ.md(f) and "n/d" in calc_econ.md(nr)
+for bad in (["senzaore"], ["x=abc"]):
+    try: calc_econ.compute({**calc_econ.DEFAULTS, "hourly": 20, "net_per_copy": 4, "features": bad}); raise AssertionError(bad)
+    except SystemExit: pass
+try: calc_econ.compute({**calc_econ.DEFAULTS, "net_per_copy": 0, "features": ["x=1"], "hourly": 1}); raise AssertionError
+except SystemExit: pass
+assert "features" not in calc_econ.compute({**calc_econ.DEFAULTS, "price": 9.99})
+print("feature in copies ok: co-op 100 h -> 477 copies at 4.20")
+
 # ---- wishlist tracker
 rows = [dict(date=x, wishlists=v, followers=None, note="") for x, v in (("2026-10-01", 200), ("2026-10-15", 520), ("2026-11-05", 1400), ("2026-11-19", 1500), ("2026-11-26", 1100))]
 plan = dict(start="2026-10-01", launch="2027-03-01", targets={"pess": 3000, "base": 8000}, tripwires=[dict(date="2026-11-15", min_wishlists=2500, label="T1", emergency="cut ads"),

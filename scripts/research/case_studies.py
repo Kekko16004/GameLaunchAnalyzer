@@ -265,7 +265,7 @@ def tripwire_md(rows: list[dict], fest: str, today: dt.date) -> str:
 def stage_table(recs: list[dict], genre: str | None, limit: int = 12) -> list[str]:
     recs = [r for r in recs if r.get("tier") != "anecdotal"]        # anecdotal cases (references/09) never enter tables or medians
     rows = [r for r in recs if not genre or any(genre.lower() in g for g in r.get("genres") or [])] or recs
-    rows = sorted(rows, key=lambda r: (r.get("wishlists_before") or r.get("wishlists_at_launch") or 0))[:limit]
+    rows = sorted(rows, key=lambda r: (r.get("wishlists_before") or r.get("wishlists_at_launch") or 10 ** 9))[:limit]    # unknown wishlists sort last, never as zero
     L = ["| Gioco | Genere | Quando | Evento | Wishlist prima → dopo | All'uscita | Vendite | Cosa hanno fatto | Fonte |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         sales = r.get("sales_first_week") or r.get("sales_first_month") or r.get("sales_total")
