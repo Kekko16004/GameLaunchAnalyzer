@@ -322,6 +322,7 @@ def dev_link(root: str) -> dict:
     """The game-developer side of the project, read-only (references/dev-link.md §1). mode: linked when launch/ exists and the
     strategist skill is installed, launch-only when launch/ exists without it, solo without launch/ (gate_link.py detect)."""
     j = lambda *p: os.path.join(root, *p)
+    rel_of = lambda p: os.path.relpath(p, root).replace(os.sep, "/")
     launch = os.path.isdir(j("launch"))
     strategist = _skill_installed("game-launch-strategist")
     dev = _skill_installed("game-developer")

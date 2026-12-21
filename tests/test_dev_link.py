@@ -1,4 +1,4 @@
-"""Strategist side of the game-developer contract (references/dev-link.md, gdl-v4): wave_kit init from docs/design-review
+"""Strategist side of the game-developer contract (references/dev-link.md, gdl-v4 and gdl-v5): wave_kit init from docs/design-review
 (brief "Da ricontrollare" from changes-since, map / screens / runs copied, shared ```screens block, shared run tags), the
 changes-since parser and `fixes` (as-is, never removing a fix), the contract warnings of `check` (not cited, fixes missing,
 orphans, run tags, P-wNN-n IDs and keys, reopenings in the §4.3 format, "nato col gate" / "ricomparso dopo il gate"),
@@ -254,7 +254,7 @@ assert dl_["mode"] in ("linked", "launch-only") and dl_["launch_dir"] and dl_["d
 assert dl_["gates_with_header"] == {"count": 1, "last": 57, "last_date": "2026-10-19", "last_status": "PASS", "last_title": "Scheda Stasera", "last_file": "57-stasera.md"}, dl_
 assert dl_["gate_plans"] == ["plan-w10.md"] and dl_["decisions"] == {"path": "DECISIONI.md", "count": 4, "last": "D-015"}
 assert dl_["design_review"]["latest_changes_since"] == "changes-since-w09.md" and dl_["design_review"]["map_gate"] == 57 and dl_["design_review"]["runs"]
-assert dl_["contract"]["ours"] == "gdl-v4"
+assert dl_["contract"]["ours"] == "gdl-v5"
 assert ps.dev_link(tempfile.mkdtemp())["mode"] == "solo"
 md = ps.to_md(ps.scan(d, 10, probe=False))
 assert "Collegamento con game-developer" in md and "gate 57" in md
@@ -265,7 +265,7 @@ assert read(ours).splitlines()[2].startswith("contract: gdl-v")
 dev = next((os.path.join(b, "game-developer") for b in (os.path.expanduser("~/.claude/skills"), os.path.expanduser("~/.agents/skills"))
             if os.path.exists(os.path.join(b, "game-developer", "SKILL.md"))), None)
 if dev and os.path.exists(os.path.join(dev, "references", "launch-link.md")):
-    assert open(ours, "rb").read() == open(os.path.join(dev, "references", "launch-link.md"), "rb").read(), "dev-link.md differs from launch-link.md"
+    assert open(ours, "rb").read().replace(b"\r\n", b"\n") == open(os.path.join(dev, "references", "launch-link.md"), "rb").read().replace(b"\r\n", b"\n"), "dev-link.md differs from launch-link.md"
     gl = os.path.join(dev, "scripts", "gate_link.py")
     if os.path.exists(gl):                                                     # cross-check with the real developer script
         d3 = tempfile.mkdtemp()
@@ -278,6 +278,36 @@ if dev and os.path.exists(os.path.join(dev, "references", "launch-link.md")):
         assert [g["gate"] for g in c3["gates"]] == [57] and c3["risks"] == [{"gate_dev": 57, "risk": "copre il timer"}]
         assert [(f["issue"], f["gate_dev"]) for f in c3["fixes"]] == [("ui-chaos", 57), ("rules-hidden", 57)], c3["fixes"]
         shutil.rmtree(d3, ignore_errors=True)
+
+# ---- contract gdl-v5: the developer's files under .gds/ are read first, then the old places; gdl-v4 and gdl-v5 both accepted
+import common as _c
+assert _c.contract_ok("gdl-v4", "gdl-v5") and _c.contract_ok("gdl-v5", "gdl-v5") and _c.contract_ok("gdl-v4", "gdl-v4")
+assert _c.contract_ok("gdl-v5", "gdl-v9") is False and _c.contract_ok(None, "gdl-v5") is None
+g5 = tempfile.mkdtemp()
+write(os.path.join(g5, "launch", "status.json"), "{}")
+write(os.path.join(g5, "DECISIONI.md"), "| D-001 | x |\n")
+write(os.path.join(g5, ".gds", "GAME_TASKS.md"), "- [x] a\n- [ ] b\n")
+write(os.path.join(g5, "GAME_TASKS.md"), "- [ ] old\n")                       # the old place loses to .gds/
+write(os.path.join(g5, ".gds", "gates", "58-new.md"), "---\ngate: 58\ntitle: Nuovo\ndate: 2026-11-30\nstatus: PASS\n---\n")
+write(os.path.join(g5, "docs", "gates", "57-old.md"), "---\ngate: 57\ntitle: Vecchio\ndate: 2026-10-19\nstatus: PASS\n---\n")
+write(os.path.join(g5, ".gds", "gates", "plan-w11.md"), "# Piano\n")
+write(os.path.join(g5, ".gds", "design-review", "game-map.md"), "# Mappa\nAggiornata al gate 58.\n")
+write(os.path.join(g5, "docs", "design-review", "changes-since-w09.md"), "# Cambiato\n")      # old file next to the new folder
+write(os.path.join(g5, ".gds", "design-review", "changes-since-w10.md"), "# Cambiato\n")
+a5 = ps.artifacts(g5)
+assert a5["game_tasks"] == dict(path=".gds/GAME_TASKS.md", done=1, open=1, blocked=0), a5["game_tasks"]
+assert a5["gates"] == ["57-old.md", "58-new.md", "plan-w11.md"], a5["gates"]
+d5 = ps.dev_link(g5)
+assert d5["dev_work"] and d5["gates_with_header"]["last"] == 58 and d5["gates_with_header"]["count"] == 2 and d5["gate_plans"] == ["plan-w11.md"], d5
+assert d5["design_review"]["path"] == ".gds/design-review/" and d5["design_review"]["map_gate"] == 58 and d5["design_review"]["game_map"]
+assert d5["design_review"]["latest_changes_since"] == "changes-since-w10.md" and d5["design_review"]["changes_since"] == ["changes-since-w09.md", "changes-since-w10.md"]
+assert wk.review_file(g5, "game-map.md") == os.path.join(g5, ".gds", "design-review", "game-map.md")
+assert wk.review_file(d, "game-map.md") == os.path.join(d, "docs", "design-review", "game-map.md") or not os.path.exists(os.path.join(d, "docs", "design-review", "game-map.md"))
+assert wk.find_changes_since(g5, 11, os.path.join(g5, "launch")) == os.path.join(g5, ".gds", "design-review", "changes-since-w10.md")
+import gdd_review as _g
+basis5 = _g.detect_basis(g5)
+assert ".gds/design-review/game-map.md" in basis5 and ".gds/GAME_TASKS.md" in basis5 and any("gates/" in b for b in basis5), basis5
+shutil.rmtree(g5, ignore_errors=True)
 
 shutil.rmtree(d, ignore_errors=True); shutil.rmtree(d2, ignore_errors=True)
 print("ALL DEV_LINK TESTS PASSED")
