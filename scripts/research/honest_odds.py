@@ -3,6 +3,7 @@
 CROSS-CHECK when two sources disagree (simulated vs real, verdict vs objective metro, our plan vs real cases).
 
 It reads only files already in launch/ and writes nothing but its JSON (`-o`), so status_page.py can show the cards:
+  _raw/forecast.json         forecast.py predict: used first; the older metro only when it is missing
   _raw/metro.json            objective metro (cohort_bench.py score): P(>= 100 / 1,000 / 10,000 copies) at its horizon
   status.json -> verdict      the probability sentence written in the verdict
   _raw/publisher_scout.json  publisher_scout.py: chance of at least one offer pitching the realistic top list
@@ -66,7 +67,14 @@ def cards(root: str, today: dt.date) -> list[dict]:
     vtext = str((st.get("verdict") or {}).get("probability") or "")
     from market_page import validated_score
     cal = j(root, "_raw", "calibration.json") or j(common.user_dir(), "calibration.json") or {}
-    if validated_score(met, cal.get("metro")):
+    fc = j(root, "_raw", "forecast.json")
+    if fc and fc.get("mode") == "model":
+        y, t = fc.get("p_copies_1y") or {}, fc["trust"]
+        out.append(dict(key="copies_1k", decision="Arrivare a 1.000 copie", odds=pct(fc["p_copies_30d"]["1000"]), odds_low=fc["p_copies_30d"]["1000"], odds_high=y.get("1000", fc["p_copies_30d"]["1000"]), label="[STIMA]",
+                        basis=f"previsione su {fc['model']['n']} giochi veri, provata su {t['n']} mai visti in {t['months']} mesi (calcolata il {fc['as_of']}); la percentuale è a 30 giorni dall'uscita",
+                        moves="; ".join(x["label"] for x in fc["levers"][:3]) or "nessuna mossa misurabile rimasta",
+                        also=[f"entro un anno: {pct(y['1000'])}" if y else "", f"≥ 30 recensioni nel primo mese: {pct(fc['p_30_reviews'])}, giochi simili {pct(fc['similar']['share'])}"]))
+    elif validated_score(met, cal.get("metro")):
         sc, mm = met["score"], met.get("metro") or {}
         t = str(mm.get("target") or "")
         hz = f"a {t[1:]} giorni dall'uscita" if t[1:].isdigit() else "dopo l'uscita"

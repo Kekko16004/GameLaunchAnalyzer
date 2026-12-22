@@ -1,5 +1,83 @@
 # Changelog
 
+## 2026-12-22: games for the phone
+
+### Added
+- **`mobile.py`** and the *Telefono* page of the app: is it worth bringing this game to the phone, or making a new one, without paid advertising? A verdict, three ways to earn side by side, five questions to answer with the game in hand, steps with the deadlines of the stores, free places to be seen with a ready message, similar Steam games on Android, true stories including the bad ones. `market`, `compare` and `near` serve phone ideas.
+- **`mobile_base.py`**: collects public Google Play pages and Apple's official lookup, matches Steam games with their phone version by the same studio, trains a small model and tests it on studios it never saw and on the newest releases. If it does not beat the average, only frequencies are shown.
+- `data/mobile_model.json`, `data/mobile_rules.json` (store rules with date and source, every money factor in the open), `data/mobile_places.json` (33 places). Guide: `references/14-mobile.md`.
+
+### Fixed
+- `project_scan.py` stopped with an error on projects with a `design-review` folder.
+- The description of the skill was over the 1,024 characters allowed.
+
+## 2026-12-22: what to make and where to send it
+
+### Added
+- **`outreach.py`** and two pages of the app. *Contenuti*: 15 assets with sizes and due dates counted from the dates of the Steam page, the demo and the release; the clips of the game; an 8-week post calendar that follows the hours the person has (never more than 3 clips a week); numbers per post, and what works. *Dove mandarlo*: only the places that fit, with what is missing today, deadline, cost, odds and why, public contact, a ready message, status and one reminder. Nothing is ever sent by the app.
+- `data/outlets.json` (25 press sites, trailer channels, key platforms, creators) and `data/contents.json` (assets and where the measures come from).
+- 44 new events, 92 in all, read online on 2026-12-22. Themed fests come from the directory of How To Market A Game; their 2027 dates are estimates from the last edition until organisers publish them.
+
+### Fixed
+- Valve **cancelled the February 2027 Next Fest**: the shipped data still had it as confirmed. The page reader now understands cancelled editions and the new date format of the sales, and a saved file older than the shipped one gives way to it. June 2027 review dates corrected.
+- A deadline in the same month as the event was read as the edition of the year after.
+- Event texts no longer mention a past project of the authors. Two events that no longer exist are not proposed.
+- Posts start when the Steam page is online. Text rules for capsules verified on Valve's page. 7,000 wishlists no longer open "Popular Upcoming".
+- Hand-edited files with wrong types are skipped with a note instead of stopping the page.
+
+### Known limits
+- Three Italian press contacts could not be read automatically and are marked to check. Two trailer channels do not say how to submit.
+- Odds are opinions based on public line-ups and numbers. 1.5 hours per clip is an estimate.
+
+## 2026-12-22: the app, new main screen
+
+### Added
+- **`app.py`** and `scripts/app/`: a local app in the browser. Eight stages with their steps, a tool for each stage (quick test, store texts, demo exam, release date, real numbers), the forecast on a scale with what-if controls, how often the model was right, nearby games and alerts, documents. Every click is saved in the file it belongs to. Commands `open`, `show`, `step`, `export`; `references/13-app.md`, `tests/test_app.py`.
+- Old projects open without conversion: steps from `calendar.md` / `TODO.md`, gates and verdict from `status.json`. A stage passed without proof is shown as skipped, not as done. Unreadable files are reported and never overwritten.
+- Safety: 127.0.0.1 only, Host check, a new key at every start, strict content policy, only listed `.md` files.
+- `concept.json` may carry its own `steps`. Barlow font (OFL 1.1) embedded, see `THIRD_PARTY_NOTICES.md`.
+
+### Changed
+- `forecast.py`: when the positive demo reviews are unknown they count as 80% without rounding (with rounding, 5 demo reviews could score below 3).
+- `STATUS.html` is now the full archive; the app is the main screen.
+
+### Known limits
+- The Social page only shows what already exists: calendar and learning from posts come next.
+- `scripts/app/apri.bat` was written but not run on a Windows computer. No real old `launch/` folder was available: conversion was tested on sample projects.
+
+## 2026-12-22: idea generator (mode Idea, command `/idea-gioco`)
+
+### Added
+- **`idea_lab.py`** and `references/12-generatore-idee.md`. From the market, the team and a raw idea to five ideas with evidence, then one full concept written also in the layout of game-developer's `gdd-template.md` (`launch/idea/GDD-bozza.md`, `status: draft`; `GDD.md` is still never written).
+  - `market`: tag combinations where small self-published studios do better than average at equal price, good in both halves of the last 24 months. Every run tests itself. On the archive of 2026-12-21 (33,418 games): the best tenth of the pairs chosen on the older half then gave 25% successes, the worst 7%, average 14%. With tags and price only, the best fifth of 21,415 later games succeeded 33% of the time, the worst 3%.
+  - `position`, `sparks` (random cards from real data), `clones` (released and upcoming games; the judgement stays with the reader, the web search is required), `check`, `compare` (same launch plan for all, forecast, hours, money per hour), `test` (quick test with thresholds fixed first), `concept`.
+  - `improve`: for every idea, a stronger version (at most two new ingredients, half of their gain counted, then price and languages of the winners) against a target of 45% *careful* probability, plus the demo exam and the real average of similar games of the last year. `compare` includes it for all five.
+- **Careful probability**: the forecast lowered by what the backtest still got wrong between 30% and 70% (5 to 9 points). Never raised.
+- Command `commands/idea-gioco.md`, installed for every host; `tests/test_idea_lab.py`.
+
+### Known limits
+- Tags are today's tags and may have changed after release. A link, not a cause. Past gaps kept on average 1.46 of 1.8 times the average after 6-12 months; a wave born in the last months has no precedent in the data.
+- The best groups do worse the year after (44% became 30%, 58% became 39%, partly because older games had more time): the real average is shown with this warning, never as a promise.
+- The thresholds of the quick test are a choice of this skill, not a published benchmark.
+
+## 2026-12-21: previsione nuova, archivio di tutte le uscite Steam, recensioni di nuovo leggibili
+
+### Fixed
+- **Steam reviews**: since 2026-10-24 `/appreviews/` redirects to the store home. `common.get_json` now asks `/ajaxappreviews/` (same parameters, same answer), so every tool works again. Steam's own timeout (`success: 16`) is retried and then reported as not read, never as zero reviews.
+
+### Added
+- **`steam_base.py`**: local archive (`$GLS_HOME/base/steam.db`) of all Steam releases, with reviews written in the first 30 / 90 / 365 days, demo reviews before the release, dated announcements, the studio's earlier games, daily order of the most wishlisted. Resumable; a stopped run leaves a random sample.
+- **`forecast.py`** and `data/forecast_model.json`: copies and net receipts at one month and one year as intervals, chance against similar games, levers, demo threshold, verdict. Trained on 9,790 paid games (2025-07-01 to 2026-11-18). On 4,957 games of 6 months it had never seen: Brier 0.085 against 0.126 of the best simple rule (0.092 using only signals dated before release), better in every month; 89.0% right against 82.6% of "always no"; when it says yes it is right 74% of the time and finds 56% of the successes.
+- `references/previsione.md`, `tests/test_forecast.py`.
+- `radar.py`: daily `base`, weekly `forecast`; for each project with `prelaunch.json`, the forecast and its registration (`predictions.py sync --only forecast`), independent from the older metro.
+
+### Changed
+- `honest_odds.py`, `top_moves.py`, `predictions.py` read `launch/_raw/forecast.json` first; the older metro only when it is missing.
+- The scorecard, the rubric and the simulated panels no longer decide the commercial verdict.
+
+### Known limits
+- Copies come from reviews with a ratio measured on 16 self-reported games: the least certain step. Price, languages and tags of past games are read from today's page.
+
 ## 2026-12-09: price a feature in copies, the playtest > demo > Next Fest sequence, reported sales cases (Lummox article)
 
 Source: Lummox, "From Claude Code to Steam: How I'd Build a Small Indie Game", X article of 2026-12-06 (https://x.com/Lummox_eth/status/2129540587586007484), read on 2026-12-09 through api.fxtwitter.com. The article's prompts and code are image blocks the API does not return, so only the surrounding text was used.

@@ -112,6 +112,23 @@ def candidates(root: str, today: dt.date, cal: dict | None) -> list[dict]:
                             score=round(gap, 1), why=f"c'è nel {w:.0f} % dei B vincenti e nel {l_:.0f} % dei perdenti (n = {r['n_winners']} / {r['n_losers']}, dati del {cal.get('generated_on')}); da noi: {mine.get(r['step'])}",
                             effect="correlazione con le vendite dei giochi della nostra fascia, non una garanzia [FATTO sul campione]",
                             hours=STEP_HOURS.get(r["step"]), owner=STEP_OWNER.get(r["step"], "👤"), due=None, match=STEP_WORDS.get(r["step"], [])))
+    # ---- forecast levers ([STIMA]): moves of forecast.py, which replace those of the older metro
+    fp = os.path.join(root, "_raw", "forecast.json")
+    fc = common.load_json(fp) if os.path.exists(fp) else {}
+    fresh = fc.get("mode") == "model"
+    for lv in (fc.get("levers") or []) if fresh else []:
+        pp = round(100 * lv["gain"], 1)
+        if pp < 2:
+            continue
+        step = {"demo": "demo", "fest": "next_fest"}.get(lv["key"])
+        why = f"nella previsione è associato a +{pp} punti di probabilità di superare 30 recensioni nel primo mese, non è un effetto garantito [STIMA]"
+        twin = next((c for c in out if c["source"] == "recipe" and c["key"] == step), None) if step else None
+        if twin:
+            twin["why"] += "; " + why
+            twin["score"] = max(twin["score"], min(100.0, 2 * pp))
+            continue
+        out.append(dict(source="forecast", key=lv["key"], title=lv["label"], score=round(min(100.0, 2 * pp), 1), why=why, effect=f"P(≥30 recensioni) da {round(100 * fc['p_30_reviews'])} % a {round(100 * lv['p_after'])} % [STIMA]",
+                        hours=STEP_HOURS.get(step) if step else None, owner=STEP_OWNER.get(step, "👤+🤖") if step else "👤+🤖", due=None, match=STEP_WORDS.get(step, [lv["label"][:24].lower()])))
     # ---- metro levers ([STIMA]); same step as a recipe move -> one move
     met = common.load_json(os.path.join(root, "_raw", "metro.json")) if os.path.exists(os.path.join(root, "_raw", "metro.json")) else None
     meta, score = (met or {}).get("metro") or {}, (met or {}).get("score") or {}
@@ -123,7 +140,7 @@ def candidates(root: str, today: dt.date, cal: dict | None) -> list[dict]:
              and meta.get("strength") in ("utile", "debole") and score.get("mode") == "model"
              and isinstance(score.get("p1k"), (int, float)) and 0 <= score["p1k"] <= 1
              and scored and scored <= today)
-    for lv in (score.get("levers") or []) if valid else []:
+    for lv in (score.get("levers") or []) if valid and not fresh else []:
         if (lv.get("supported") is not True or lv.get("feature") not in {k for k, _, _ in METRO_LEVERS} or not isinstance(lv.get("delta_p1k_pp"), (int, float))
                 or not 2 <= lv["delta_p1k_pp"] <= 100 or not isinstance(lv.get("p1k_after"), (int, float))
                 or not score["p1k"] < lv["p1k_after"] <= 1

@@ -49,9 +49,10 @@ import common
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FALLBACK = os.path.join(HERE, "data", "promo_events_fallback.json")
-KINDS = ("showcase", "steam_fest_3rd", "itch", "reddit_recurring", "stream", "newsletter", "italian")
+KINDS = ("showcase", "steam_fest_3rd", "itch", "reddit_recurring", "stream", "newsletter", "italian", "press", "trailer_channel", "creator_platform", "creator")
 KIND_IT = {"showcase": "showcase digitale", "steam_fest_3rd": "fest di terzi su Steam", "itch": "itch.io", "reddit_recurring": "Reddit (thread fisso)",
-           "stream": "diretta / stream", "newsletter": "newsletter / curatore", "italian": "scena italiana"}
+           "stream": "diretta / stream", "newsletter": "newsletter / curatore", "italian": "scena italiana",
+           "press": "stampa", "trailer_channel": "canale di trailer", "creator_platform": "piattaforma di chiavi", "creator": "creator"}
 ROLLING = ("weekly", "monthly", "rolling")
 SRC_TAG = "promo_events.py"
 ID_RE = re.compile(r"\[id promo:([a-z0-9_:\-]+)\]")
@@ -215,7 +216,7 @@ def occurrences(e: dict, today: dt.date, to: dt.date) -> list[dict]:
         if start:
             seen.add((start.year, start.month))
         else:                                 # only a deadline: it stands for the next usual month after it
-            cands = sorted(dt.date(y, mo, 1) for y in (ref.year, ref.year + 1) for mo in (e.get("pattern") or {}).get("event_months") or [] if dt.date(y, mo, 1) > ref)
+            cands = sorted(dt.date(y, mo, 1) for y in (ref.year, ref.year + 1) for mo in (e.get("pattern") or {}).get("event_months") or [] if _eom(y, mo) > ref)
             if cands:
                 month = (cands[0].year, cands[0].month)
                 seen.add(month)
@@ -225,7 +226,7 @@ def occurrences(e: dict, today: dt.date, to: dt.date) -> list[dict]:
                         deadline=dl, opens=op, estimated=False, rolling=False, label=f"{e['name']} {ed.get('label') or ref.year}",
                         status=ed.get("status"), source=ed.get("source"), read_on=ed.get("read_on")))
     pat = e.get("pattern") or {}
-    for y in range(today.year, to.year + 2):
+    for y in range(today.year, to.year + 2) if not e.get("once") else []:           # a first edition: nobody knows if it comes back
         for mo in pat.get("event_months") or []:
             if (y, mo) in seen or any(o["start"] and o["start"].year == y and abs(o["start"].month - mo) <= 1 for o in out):
                 continue

@@ -1,5 +1,7 @@
 # Metro e pronostici: che cosa è stato davvero verificato
 
+> Per la previsione commerciale usa [`previsione.md`](previsione.md) (`forecast.py`). Questo metro resta per leggere i progetti vecchi e quando manca `launch/_raw/forecast.json`.
+
 `asof-v1` indica il protocollo di prova, **non** un bollino di accuratezza. L’esito è una fascia di **copie stimate dalle recensioni**, non il venduto Steamworks. Il modello riguarda uscite nuove, classificate a pagamento nel campione; non si applica a giochi gratuiti, né misura l’effetto causale di fare una demo o un trailer.
 
 Da una shell nella radice della skill, su un archivio locale già raccolto:

@@ -92,7 +92,7 @@ class Radar(unittest.TestCase):
         # Tuesday opens a new eligible release week; observations always use the real day.
         self.today += dt.timedelta(days=1)
         self.assertTrue(radar.run(self.home, self.today, 2, "daily", self.fake)["complete"])
-        self.assertEqual(self.calls, ["demo_intake", "players", "snapshots"])
+        self.assertEqual(self.calls, ["base", "demo_intake", "players", "snapshots"])
         self.calls.clear()
         self.assertTrue(radar.run(self.home, self.today, 2, "weekly", self.fake)["complete"])
         self.assertIn("cohorts", self.calls)

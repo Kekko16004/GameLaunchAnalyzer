@@ -86,13 +86,16 @@ def _slug(name: str) -> str:
 
 
 def parse_sales(body: str) -> list[dict]:
-    """'<strong>Winter Sale 2026</strong> | 17 December, 2026 - 4 January, 2027' or '... | TBD'."""
+    """'<strong>Winter Sale 2026</strong> | 17 December, 2026 - 4 January, 2027' (or 'December 17, 2026 - January 4, 2027') or '... | TBD'."""
     out = []
     for m in re.finditer(r"<strong>\s*((?:Winter|Spring|Summer|Autumn|Fall)\s+Sale\s+(\d{4}))\s*</strong>\s*\|\s*([^<]+)", body):
         name, year, when = m.group(1).strip(), int(m.group(2)), _text(m.group(3))
         r = re.match(r"(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})\s*[-–]\s*(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})", when)
+        us = re.match(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})\s*[-–]\s*([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})", when)
         ev = dict(key=_slug(name), name=f"Steam {name}", kind="seasonal_sale", start=None, end=None, registration_deadline=None, source=URL)
-        if r:
+        if us:
+            ev["start"], ev["end"] = _date(int(us.group(2)), us.group(1), int(us.group(3))), _date(int(us.group(5)), us.group(4), int(us.group(6)))
+        elif r:
             ev["start"], ev["end"] = _date(int(r.group(1)), r.group(2), int(r.group(3))), _date(int(r.group(4)), r.group(5), int(r.group(6)))
         if not (ev["start"] and ev["end"]):
             ev.update(start=None, end=None, status="DA VERIFICARE", pattern=f"Valve scrive '{when}'")
@@ -126,7 +129,8 @@ def parse_fests(body: str) -> list[dict]:
 
 
 def parse_nextfests(body: str) -> list[dict]:
-    """'Next Fest | October 19 - October 26, 2026', 'Next Fest | February 22 - March 1, 2027', 'Next Fest | June 14 - 21, 2027'."""
+    """'Next Fest | October 19 - October 26, 2026', 'Next Fest | February 22 - March 1, 2027', 'Next Fest | June 14 - 21, 2027'.
+    '... | CANCELLED' (Valve did it with February 2027) becomes an item without dates, so that nobody plans on it."""
     out = []
     for m in re.finditer(r"Next Fest\s*\|\s*([A-Za-z]+)\s+(\d{1,2})\s*[-–]\s*(?:([A-Za-z]+)\s+)?(\d{1,2}),?\s+(\d{4})(?=(.{0,900}))", body, re.S):
         m1, d1, m2, d2, year, tail = m.groups()
@@ -134,6 +138,8 @@ def parse_nextfests(body: str) -> list[dict]:
         start, end = _date(int(d1), m1, year), _date(int(d2), m2 or m1, year)
         if start and end and end < start:
             start = _date(int(d1), m1, year - 1)
+        tail = re.split(r"Next Fest\s*\|", tail)[0]                          # never read the links of the edition after this one
+        gone = bool(re.match(r"\s*\|?\s*cancel", _text(tail[:80]), re.I))
         doc = re.search(r'href="([^"]+/nextfest/[a-z0-9_]+)"', tail)
         slug = re.search(r"optin/sale/(nextfest_[a-z0-9_]+)", tail)
         month_it = {1: "gennaio", 2: "febbraio", 3: "marzo", 4: "aprile", 5: "maggio", 6: "giugno", 7: "luglio", 8: "agosto", 9: "settembre", 10: "ottobre", 11: "novembre", 12: "dicembre"}
@@ -141,6 +147,8 @@ def parse_nextfests(body: str) -> list[dict]:
         out.append(dict(key=slug.group(1) if slug else f"nextfest_{_slug(m1)}_{year}", name=f"Steam Next Fest {month_it.get(mo, m1)} {D(start).year if start else year}",
                         kind="next_fest", start=start, end=end, registration_deadline=None, status="confermato" if start and end else "DA VERIFICARE",
                         matters_for="solo giochi non usciti con pagina pubblica e demo giocabile, che escono dopo la fine del fest", source=doc.group(1) if doc else URL))
+        if gone:
+            out[-1].update(start=None, end=None, status="annullato", matters_for="annullato da Valve", source=URL)
     return out
 
 
@@ -195,6 +203,8 @@ def merge(live: list[dict], fallback: list[dict]) -> list[dict]:
     by_start = {(e["kind"], e.get("start")): e["key"] for e in live if e.get("start")}
     for f in fallback:
         k = f["key"] if f["key"] in out else by_name.get((f["kind"], _slug(f["name"]))) or (by_start.get((f["kind"], f.get("start"))) if f.get("start") else None)
+        if k and out[k].get("status") == "annullato":
+            continue
         if k:
             e = out[k]
             if f.get("match"):                      # curated theme words first: they were checked by hand
@@ -243,11 +253,14 @@ def fetch(offline: bool = False, rate: float = 2.0, fallback_path: str = FALLBAC
 
 
 def load(path: str | None = None) -> dict:
-    """The user file if it exists, else the fallback (always something to work with)."""
-    p = path or default_out()
+    """The user file if it exists, else the fallback (always something to work with). A saved file older than the fallback gives way to it:
+    Valve cancels and moves events."""
+    p, fb = path or default_out(), dict(load_fallback(), parser="fallback")
     if os.path.exists(p):
-        return common.load_json(p)
-    return dict(load_fallback(), parser="fallback")
+        d = common.load_json(p)
+        if path or str(d.get("read_on") or "") >= str(fb.get("read_on") or ""):
+            return d
+    return fb
 
 
 def diff(old: dict | None, new: dict) -> list[str]:

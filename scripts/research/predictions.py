@@ -67,7 +67,24 @@ def _f(x):
         return None
 
 
-def sync(root: str, today: dt.date, cal_path: str | None = None) -> int:
+def from_forecast(d: dict, root: str, today: dt.date, horizon) -> int:
+    """The 80% intervals of forecast.py, locked before the release."""
+    n = 0
+    fp = os.path.join(root, "_raw", "forecast.json")
+    if os.path.exists(fp):
+        with open(fp, encoding="utf-8") as f:
+            fc = json.load(f)
+        if fc.get("mode") == "model" and _day(fc.get("as_of")) and _day(fc["as_of"]) <= today:
+            src = f"Previsione ({fc['version']}, {fc['model']['n']} giochi, dati fino al {fc['model']['data_to']})"
+            for key, metric, unit, days in (("reviews_30d", "reviews_30d", "recensioni", 30), ("copies_30d", "copies_30d", "copie", 30), ("copies_1y", "copies_year1", "copie", 365)):
+                v = fc.get(key)
+                if v:
+                    n += put(d, dict(id=f"forecast-{metric}-{fc['as_of']}", protocol=fc["version"], date=today.isoformat(), source=src, metric=metric, value=None, low=v["low"], high=v["high"], unit=unit, label="STIMA",
+                                     subject=f"intervallo 80%, al centro {v['mid']}", actual_metric=metric, due=horizon(days), p30=fc.get("p_30_reviews")))
+    return n
+
+
+def sync(root: str, today: dt.date, cal_path: str | None = None, only: str | None = None) -> int:
     d, n = load(root), 0
     old_ids = {p["id"] for p in d["items"]}
     wl_plan = os.path.join(root, "_raw", "wl_plan.json")
@@ -79,8 +96,10 @@ def sync(root: str, today: dt.date, cal_path: str | None = None) -> int:
     def horizon(days):
         return (launch + dt.timedelta(days=days)).isoformat() if launch else None
 
+    n += from_forecast(d, root, today, horizon)
+    others = only != "forecast"
     tl = os.path.join(root, "fg", "timeline.csv")
-    if os.path.exists(tl):
+    if others and os.path.exists(tl):
         with open(tl, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 w, stage = r.get("wave"), (r.get("stage") or "beta").strip() or "beta"
@@ -92,7 +111,7 @@ def sync(root: str, today: dt.date, cal_path: str | None = None) -> int:
                         n += put(d, dict(id=f"wave{w}-{m}", date=r.get("date"), source=f"Ondata {w} del focus group ({stage})", metric=m, value=v, low=None, high=None,
                                          unit="%", label="SIMULATO", subject="beta", actual_metric=actual, due=None))
     ep = os.path.join(root, "_raw", "econ.json")
-    if os.path.exists(ep):
+    if others and os.path.exists(ep):
         with open(ep, encoding="utf-8") as f:
             e = json.load(f)
         sc = e.get("scenarios") or []
@@ -116,7 +135,7 @@ def sync(root: str, today: dt.date, cal_path: str | None = None) -> int:
                                  actual_metric=metric, due=horizon(int(days))))
     for fn, subject in (("metro.json", "pagina com'è oggi"), ("metro-piano.json", "con il piano rispettato")):
         mp = os.path.join(root, "_raw", fn)
-        if os.path.exists(mp):
+        if others and os.path.exists(mp):
             with open(mp, encoding="utf-8") as f:
                 m = json.load(f)
             sc, meta = m.get("score") or {}, m.get("metro") or {}
@@ -170,7 +189,7 @@ def _series(p):
     if p.get("series"):
         return ("explicit", p["series"], p.get("actual_metric"))
     pid = p.get("id") or ""
-    family = next((k for k in ("wave", "calib-", "metro-", "econ-", "gdd-") if pid.startswith(k)), p.get("source"))
+    family = next((k for k in ("wave", "calib-", "metro-", "forecast-", "econ-", "gdd-") if pid.startswith(k)), p.get("source"))
     return family, p.get("subject"), p.get("metric"), p.get("actual_metric")
 
 
@@ -237,7 +256,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--launch-dir", default="launch"); ap.add_argument("--today")
     sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("sync")
+    sp.add_parser("sync").add_argument("--only", choices=["forecast"], help="register only what forecast.py wrote")
     a_ = sp.add_parser("add")
     for k in ("metric", "source", "subject", "due", "until", "series", "actual_metric", "unit", "note"):
         a_.add_argument("--" + k.replace("_", "-"), dest=k)
@@ -248,7 +267,7 @@ def main(argv=None):
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     root = a.launch_dir
     if a.cmd == "sync":
-        print(f"{sync(root, today)} previsioni nuove registrate in {path_of(root)}")
+        print(f"{sync(root, today, only=a.only)} previsioni nuove registrate in {path_of(root)}")
     elif a.cmd == "add":
         if a.value is None and (a.low is None or a.high is None):
             raise SystemExit("give --value or --low and --high")

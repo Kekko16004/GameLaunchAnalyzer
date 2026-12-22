@@ -20,9 +20,12 @@ python radar.py profile remove prova
 | Frequenza | Operazione | Dove verificare |
 |---|---|---|
 | Giornaliera | Giochi seguiti: giocatori contemporanei e snapshot dovuti. Non ricostruisce a posteriori un picco perso. | `market/players.csv`, `market/snapshots.csv` |
+| Giornaliera | `steam_base.py daily`: nuove uscite, esiti maturati a 30/90/365 giorni, annunci, posizione tra i più desiderati. Il primo giro carica 18 mesi di uscite; gli esiti passati arrivano poi un po' al giorno. | `base/steam.db`, `steam_base.py status` |
 | Giornaliera, separata | Censimento demo con `demo_intake.py --days 1`; se manca o la risposta è parziale il radar lo segnala e continua le fasi indipendenti. | Archivio privato del censimento; **nessun trasferimento al giudice**. Non prepara dossier né avvia previsioni cieche. |
 | Settimanale | `cohort_bench.py update`: nuove uscite, pagine mancanti e ricontrolli maturati. Il periodo scatta quando la domenica di fine coorte è passata da almeno due giorni (martedì). | `cohorts/cohort_*.csv` e relativi `*.quality.json` |
 | Settimanale | Ricerca di più venduti, più giocati e nuovi giochi in crescita (`market_tracker.py discover`); per ogni settimana richiesta **verificata** legge le notizie Steam dei giochi a pagamento rimasti dopo il filtro. `metro` parte dopo notizie e calibrazione. | `market/tracked.json`, `cohorts/_work/<settimana>/apps/<appid>.json`, `calibration.json` |
+| Settimanale | `forecast.py train`: riaddestra e riprova il modello sull'archivio locale. Finché i giochi sono pochi resta in uso quello fornito con la skill. | `forecast_model.json`, `forecast.py report` |
+| Settimanale, per profilo | Con `prelaunch.json`: previsione aggiornata, anche subito dopo una modifica del file. | `<launch>/_raw/forecast.json`, `_raw/forecast.md` |
 | Settimanale, per profilo | Aggiornamento comparabili se esiste `comps.csv`; se esiste `prelaunch.json` ricalcola il punteggio prima del registro previsioni e delle 3 mosse. | `<launch>/_raw/comps_calibrated.json`, `_raw/metro.json`, `predictions.json`, `TODO.md`, `calendar.md` |
 | Ogni giro, per profilo | Rigenera la pagina privata anche se una fase di mercato o di quel progetto è bloccata. Un avviso datato distingue ciò che manca; scompare dopo la ripresa riuscita. Un errore in un altro progetto non inquina la pagina. | `<launch>/STATUS.html`, `_raw/radar_status.json` |
 

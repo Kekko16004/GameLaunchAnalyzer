@@ -33,10 +33,19 @@ python3 $S/build_creators.py --youtube $RAW/yt_shortlist.json --social $RAW/soci
 5. **Database** (`creators.csv`, 80-120 voci verificate in Completa; **meno ma vere**, mai riempire con voci non verificate). Colonne prodotte da `build_creators.py`: `piattaforma, nome, url, lingua, iscritti_follower, segmento, priorita, gioco_coperto, titolo_video, url_video, data_pubblicazione_circa, views, perche, contatto, data_verifica`. L'**angolo di hook consigliato** va in `perche` (via `curation.json` → `notes`). Se non puoi verificare un contatto o un URL, lascia il campo vuoto e scrivi come trovarlo. Follower di TikTok/Instagram/X: veri e [FATTO] con fonte e data se `reach.py doctor` dà pronto il canale (`social_verify.py`, login fatto dal proprietario in Agent Reach); altrimenti **"da verificare a mano"**.
 6. **Modelli di pitch senza spam**:
    - **TikToker**: DM o email di 2-3 frasi, hook in una riga, clip verticale unlisted, link alla demo in un click.
-   - **YouTuber e streamer**: email personalizzata di 3-4 frasi con riferimento a un loro video recente affine, sinossi in una riga, chiave o build privata con istruzioni, press kit breve.
+   - **YouTuber e streamer**: email personalizzata di 3-4 frasi con riferimento a un loro video recente affine, sinossi in una riga, link alla demo pubblica o chiave, press kit breve. Meglio dopo la demo: due studi che hanno scritto a circa 30 creator prima di averla hanno avuto poche risposte o nessuna.
    - Usa pitch e blurb di Fase 2B e 6B. Se c'è compenso o chiave, il creator deve poter dichiarare la collaborazione secondo le regole della piattaforma e le norme pubblicitarie del suo paese.
 7. **Sequenza temporale**: chi contattare quando (settimane prima del festival, giorno del lancio, post-lancio), con un solo follow-up non insistente.
 8. **Dati personali**: nel database solo contatti professionali **pubblici** (email di business, pagina contatti del canale). Niente dati privati; a campagna finita cancella o anonimizza ciò che non serve più (GDPR, se il creator è nello Spazio Economico Europeo).
+
+### Dove mandarlo: la lista unica (`outreach.py`, pagina «Dove mandarlo» dell'app)
+
+Unisce eventi di Steam, showcase e fest (`data/promo_events_fallback.json`), stampa, canali di trailer, piattaforme di chiavi e creator (`data/outlets.json`), publisher (`publisher_shortlist.py`), i creator di priorità A e B di `creators.csv` e i posti aggiunti dall'utente. Per ognuno: cosa manca oggi, scadenza (vera, o «verso il» se viene dagli anni scorsi), costo, quanto è realistico e perché, link, contatto pubblico, messaggio pronto.
+
+- Serve la data della pagina Steam e dell'uscita. Senza paese non compaiono i posti italiani.
+- Il messaggio usa solo dati del progetto; quello che manca resta fra parentesi quadre. **Non completare le parentesi con invenzioni e non mandare mai niente al posto dell'utente.**
+- Stampa e creator: un solo sollecito dopo 14 giorni; publisher dopo 28.
+- Le date scadono. Prima di dire a qualcuno di candidarsi rileggi la pagina dell'evento, e aggiorna i file di dati con `read_on` e fonte quando una data cambia. L'elenco che copre più eventi è https://howtomarketagame.com/festivals/.
 
 ### Showcase e festival online (`promo_events.py`)
 

@@ -1,0 +1,226 @@
+{
+ "read_on": "2026-12-22",
+ "items": [
+  {
+   "id": "account",
+   "before": "page",
+   "days": 30,
+   "group": "Social",
+   "owner": "me",
+   "title": "Apri gli account su TikTok, YouTube e Instagram",
+   "spec": "Stesso nome e stessa immagine ovunque. Nel profilo una frase sul gioco e, appena c'è, il link alla pagina Steam.",
+   "why": "Una clip sola va su tutti e tre: il lavoro è quasi lo stesso.",
+   "source": null
+  },
+  {
+   "id": "capsule",
+   "before": "page",
+   "days": 28,
+   "group": "Immagini",
+   "owner": "me",
+   "title": "Immagini di copertina per Steam",
+   "spec": "Per il negozio: 920×430, 462×174, 1232×706, 748×896. Per la libreria 600×900, 920×430, 3840×1240 e il logo trasparente.",
+   "why": "È quello che si vede nelle liste. Steam ci ammette solo disegno, nome e sottotitolo: niente premi, voti o «Wishlist now». Se non sai disegnarla, è la spesa che conviene di più.",
+   "source": "https://partner.steamgames.com/doc/store/assets/rules"
+  },
+  {
+   "id": "schermate",
+   "before": "page",
+   "days": 14,
+   "group": "Immagini",
+   "owner": "me",
+   "title": "Almeno 5 schermate del gioco",
+   "spec": "1920×1080 o più, solo gioco vero, senza immagini promozionali. Le prime quattro devono far capire cosa si fa.",
+   "why": "Steam ne chiede almeno cinque. Segnane almeno quattro come adatte a tutti, o il gioco può restare fuori da alcuni spazi.",
+   "source": "https://partner.steamgames.com/doc/store/assets/standard"
+  },
+  {
+   "id": "gioco30",
+   "before": "page",
+   "days": 21,
+   "group": "Video",
+   "owner": "me",
+   "title": "30-60 secondi di gioco senza montaggio",
+   "spec": "1920×1080, con i suoni del gioco, senza musica protetta.",
+   "why": "Lo chiedono molti showcase e diversi creator, oltre al trailer.",
+   "source": null
+  },
+  {
+   "id": "trailer",
+   "before": "page",
+   "days": 14,
+   "group": "Video",
+   "owner": "me",
+   "title": "Trailer di annuncio",
+   "spec": "1920×1080, meglio sotto il minuto e mezzo. Il gioco si vede subito, niente loghi all'inizio. Musica con licenza.",
+   "why": "Senza trailer Steam non pubblica il gioco. Valve avverte che spesso ci sono meno di 10 secondi per colpire.",
+   "source": "https://partner.steamgames.com/doc/store/trailer"
+  },
+  {
+   "id": "testi",
+   "before": "page",
+   "days": 14,
+   "group": "Testi",
+   "owner": "both",
+   "title": "Testi della pagina Steam",
+   "spec": "Descrizione breve, descrizione lunga, tag e lingue. Claude li prepara campo per campo.",
+   "why": "Si copiano in Steamworks così come sono.",
+   "source": null
+  },
+  {
+   "id": "gif",
+   "before": "page",
+   "days": 10,
+   "group": "Immagini",
+   "owner": "me",
+   "title": "Tre brevi animazioni per la descrizione",
+   "spec": "3-6 secondi l'una, una per ogni cosa che si fa nel gioco.",
+   "why": "Fanno capire il gioco a chi non fa partire il trailer.",
+   "source": null
+  },
+  {
+   "id": "presskit",
+   "before": "page",
+   "days": 7,
+   "group": "Testi",
+   "owner": "both",
+   "title": "Cartella stampa con un link pubblico",
+   "spec": "Descrizione breve, trailer da scaricare, 6 schermate, logo, copertina, nomi del team, email. Basta una cartella condivisa ordinata.",
+   "why": "Chi scrive del gioco non deve chiederti niente.",
+   "source": null
+  },
+  {
+   "id": "finale_demo",
+   "before": "demo",
+   "days": 21,
+   "group": "Gioco",
+   "owner": "dev",
+   "title": "Schermata finale della demo",
+   "spec": "Pulsante che apre la pagina Steam, più una frase su cosa c'è nel gioco completo.",
+   "why": "Chi ha finito la demo è il più vicino a mettere il gioco in lista.",
+   "source": null
+  },
+  {
+   "id": "trailer_demo",
+   "before": "demo",
+   "days": 10,
+   "group": "Video",
+   "owner": "me",
+   "title": "Versione del trailer con la demo",
+   "spec": "Lo stesso trailer, con i momenti nuovi e la scritta «Demo gratuita su Steam» alla fine.",
+   "why": "Serve per il giorno della demo e per il Next Fest.",
+   "source": null
+  },
+  {
+   "id": "annuncio_demo",
+   "before": "demo",
+   "days": 7,
+   "group": "Testi",
+   "owner": "both",
+   "title": "Annuncio della demo su Steam",
+   "spec": "Titolo, testo breve e immagine 800×450.",
+   "why": "Avvisa chi segue già la pagina. L'email a chi ha il gioco in lista parte una volta sola, entro 14 giorni dalla demo: premi tu il pulsante.",
+   "source": null
+  },
+  {
+   "id": "trailer_lancio",
+   "before": "release",
+   "days": 21,
+   "group": "Video",
+   "owner": "me",
+   "title": "Trailer di lancio",
+   "spec": "Come il primo, ma con il gioco finito, il prezzo se vuoi e la scritta «Out now».",
+   "why": "Va caricato prima, e messo per primo il giorno dell'uscita.",
+   "source": "https://partner.steamgames.com/doc/store/trailer"
+  },
+  {
+   "id": "schermate_finali",
+   "before": "release",
+   "days": 21,
+   "group": "Immagini",
+   "owner": "me",
+   "title": "Schermate rifatte sul gioco finito",
+   "spec": "Togli quelle vecchie: devono mostrare quello che si compra.",
+   "why": "Schermate diverse dal gioco portano rimborsi e recensioni negative.",
+   "source": null
+  },
+  {
+   "id": "chiavi",
+   "before": "release",
+   "days": 28,
+   "group": "Testi",
+   "owner": "me",
+   "title": "Chiavi per stampa e creator",
+   "spec": "Chiedile in Steamworks in tempo. Una chiave a persona, e segna a chi l'hai data nella pagina Dove mandarlo.",
+   "why": "Chi fa video ha bisogno di qualche settimana.",
+   "source": null
+  },
+  {
+   "id": "annuncio_lancio",
+   "before": "release",
+   "days": 7,
+   "group": "Testi",
+   "owner": "both",
+   "title": "Annuncio dell'uscita su Steam",
+   "spec": "Titolo, testo breve, immagine 800×450 e cosa arriva dopo l'uscita.",
+   "why": "Parte lo stesso giorno, insieme all'email di Steam a chi ha il gioco in lista.",
+   "source": null
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "Steam chiede 4 immagini di copertina, almeno 5 schermate da 1920×1080 e un trailer. Sulle copertine possono stare solo disegno, nome e sottotitolo del gioco.",
+   "kind": "fatto",
+   "source": "https://partner.steamgames.com/doc/store/assets/rules",
+   "from": "Valve"
+  },
+  {
+   "claim": "Valve non dice quanto deve durare un trailer, ma avverte che si possono avere meno di 10 secondi per colpire. Sotto il minuto e mezzo è un consiglio delle guide, non una regola.",
+   "kind": "fatto",
+   "source": "https://partner.steamgames.com/doc/store/trailer",
+   "from": "Valve"
+  },
+  {
+   "claim": "Da 2 a 5 video a settimana su TikTok danno fino al 17% di visualizzazioni in più per video rispetto a uno solo. Il video tipico però resta fermo: 489 contro 506, su 11,4 milioni di video non solo di giochi.",
+   "kind": "fatto",
+   "source": "https://buffer.com/resources/how-often-should-you-post-on-tiktok/",
+   "from": "Buffer, ottobre 2025"
+  },
+  {
+   "claim": "Pubblicarne 11 o più a settimana non alza il video tipico: cresce solo il 10% che va meglio. Per chi ha poche ore non conviene.",
+   "kind": "fatto",
+   "source": "https://buffer.com/resources/how-often-should-you-post-on-tiktok/",
+   "from": "Buffer, ottobre 2025"
+  },
+  {
+   "claim": "Valve consiglia di aprire la pagina appena sei pronto a parlare del gioco in pubblico. Deve stare online almeno due settimane e va mandata in revisione almeno 7 giorni lavorativi prima.",
+   "kind": "fatto",
+   "source": "https://partner.steamgames.com/doc/store/coming_soon",
+   "from": "Valve"
+  },
+  {
+   "claim": "Le demo uscite molto prima del Next Fest di febbraio 2026 hanno raccolto circa 2,5 volte le wishlist di quelle uscite a ridosso. Il legame però è debole.",
+   "kind": "sondaggio",
+   "source": "https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/",
+   "from": "How To Market A Game"
+  },
+  {
+   "claim": "Chi è entrato in quel Next Fest con meno di 1.000 wishlist ne ha guadagnate 322 di solito (182 risposte in tutto).",
+   "kind": "sondaggio",
+   "source": "https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/",
+   "from": "How To Market A Game"
+  },
+  {
+   "claim": "L'avviso della demo a chi ha il gioco in lista si manda una volta sola, entro 14 giorni dall'uscita della demo.",
+   "kind": "fatto",
+   "source": "https://partner.steamgames.com/doc/store/application/demos",
+   "from": "Valve"
+  },
+  {
+   "claim": "Due studi che hanno scritto a circa 30 creator prima di avere una demo pubblica hanno avuto poche risposte o nessuna. I creator sono arrivati dopo.",
+   "kind": "fatto",
+   "source": "https://blog.bscotch.net/post/indie-game-dev-timeline-for-how-many-dudes/",
+   "from": "racconti degli sviluppatori"
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "_comment": "Steps and store rules for a small phone game, read on the official pages on read_on. days = days before the phone release. only = condition (see mobile.py: holds). Rules change: re-read the source before acting.",
+ "read_on": "2026-12-22",
+ "steps": [
+  {
+   "id": "trader",
+   "title": "Dichiara in Play Console se sei un «trader»",
+   "fixed": "2027-02-01",
+   "only": "android",
+   "who": "me",
+   "why": "Google lo chiede a tutti gli sviluppatori entro il 1° febbraio 2027, anche a chi non ha giochi in uscita. Chi non lo fa rischia aggiornamenti bloccati e giochi tolti dallo store. Se sei trader con un account personale, dal 1° marzo 2027 indirizzo e telefono diventano pubblici: decidi prima quali usare.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/17594752"
+  },
+  {
+   "id": "conto",
+   "title": "Controlla tipo e data del tuo account Google Play",
+   "days": 150,
+   "only": "android",
+   "who": "me",
+   "why": "Se è personale ed è nato dopo il 13 novembre 2023, prima di uscire serve una prova con 12 persone per 14 giorni di fila.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/14151465"
+  },
+  {
+   "id": "commercialista",
+   "title": "Chiedi al commercialista come dichiarare gli incassi degli store",
+   "days": 120,
+   "only": null,
+   "who": "me",
+   "why": "Per i clienti europei l'IVA la versano Google e Apple. Se serve la partita IVA dipende da quanto l'attività è abituale: non c'è una cifra sicura sotto cui non serve.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/138000"
+  },
+  {
+   "id": "mano",
+   "title": "Prova il gioco su un telefono vero con 5 persone",
+   "days": 180,
+   "only": null,
+   "who": "both",
+   "why": "Prima del resto: si legge senza occhiali, si gioca con un pollice, si può smettere dopo tre minuti senza perdere niente? Se no, si cambia adesso o ci si ferma.",
+   "source": null
+  },
+  {
+   "id": "motore",
+   "title": "Aggiorna il motore: Android 16 e memoria a 16 KB",
+   "days": 120,
+   "only": "android",
+   "who": "dev",
+   "why": "Le nuove app devono puntare ad Android 16 (API 36). Dal 1° febbraio 2027 gli aggiornamenti senza supporto a 16 KB non si pubblicano: conta la versione del motore e di ogni plugin.",
+   "source": "https://developer.android.com/guide/practices/page-sizes"
+  },
+  {
+   "id": "tocco",
+   "title": "Rifai comandi, testi e menu per il dito",
+   "days": 120,
+   "only": "port",
+   "who": "dev",
+   "why": "Niente passaggio del mouse, bersagli grandi, testo più grosso, salvataggio continuo, pausa quando arriva una chiamata.",
+   "source": null
+  },
+  {
+   "id": "prezzo",
+   "title": "Decidi come guadagna: su Google non si torna indietro",
+   "days": 90,
+   "only": "android",
+   "who": "me",
+   "why": "Un gioco uscito gratis non può più diventare a pagamento. Il contrario si può fare.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/6334373"
+  },
+  {
+   "id": "quindici",
+   "title": "Attiva la commissione ridotta del 15%",
+   "days": 60,
+   "only": "android",
+   "who": "me",
+   "why": "Non è automatica: va richiesta dal profilo pagamenti.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/10632485"
+  },
+  {
+   "id": "quindici_apple",
+   "title": "Iscriviti allo Small Business Program di Apple",
+   "days": 60,
+   "only": "ios",
+   "who": "me",
+   "why": "Porta la commissione al 15%. Serve l'iscrizione da 99 $ l'anno.",
+   "source": "https://developer.apple.com/app-store/small-business-program/"
+  },
+  {
+   "id": "mac",
+   "title": "Trova un Mac o un servizio che prepari la versione iPhone",
+   "days": 120,
+   "only": "ios",
+   "who": "me",
+   "why": "La versione iPhone si crea solo con Xcode, che gira su macOS.",
+   "source": "https://developer.apple.com/support/upcoming-requirements/"
+  },
+  {
+   "id": "scheda",
+   "title": "Prepara la scheda dello store",
+   "days": 75,
+   "only": "android",
+   "who": "claude",
+   "why": "Icona 512×512, immagine 1024×500, da 2 a 8 schermate del telefono, titolo di 30 caratteri, frase breve di 80. Vietate parole come «gratis», «nuovo», «il migliore».",
+   "source": "https://support.google.com/googleplay/android-developer/answer/9866151"
+  },
+  {
+   "id": "lingue",
+   "title": "Traduci gioco e scheda in almeno 6 lingue",
+   "days": 75,
+   "only": null,
+   "who": "both",
+   "why": "Tra i giochi iPhone recenti, quelli in 6 lingue o più vengono trovati molto più spesso. È una somiglianza, non una garanzia.",
+   "source": null
+  },
+  {
+   "id": "privacy",
+   "title": "Compila privacy, sicurezza dei dati ed età",
+   "days": 60,
+   "only": "android",
+   "who": "claude",
+   "why": "Obbligatori anche se il gioco non raccoglie nulla.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/10787469"
+  },
+  {
+   "id": "consenso",
+   "title": "Aggiungi la richiesta di consenso per la pubblicità",
+   "days": 60,
+   "only": "ads",
+   "who": "dev",
+   "why": "In Europa senza un sistema di consenso certificato gli annunci rendono molto meno.",
+   "source": "https://support.google.com/admob/answer/13554116"
+  },
+  {
+   "id": "dodici",
+   "title": "Fai la prova chiusa: 12 persone per 14 giorni di fila",
+   "days": 56,
+   "only": "new_account",
+   "who": "me",
+   "why": "Trovane 20: se una esce si resta sotto. Poi Google risponde di solito entro 7 giorni, e solo dopo si può aprire la preregistrazione.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/14151465"
+  },
+  {
+   "id": "invio",
+   "title": "Manda la versione finale in revisione",
+   "days": 14,
+   "only": null,
+   "who": "me",
+   "why": "Google può impiegare fino a 7 giorni o più. Pubblica a mano il giorno scelto.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859751"
+  },
+  {
+   "id": "voto",
+   "title": "Rispondi alle recensioni e porta il voto sopra 3,8",
+   "days": -7,
+   "only": "android",
+   "who": "me",
+   "why": "Sotto 3,8 Google non considera un gioco per la vetrina dei piccoli studi.",
+   "source": "https://support.google.com/googleplay/contact/indie_corners?hl=en"
+  },
+  {
+   "id": "aggiorna",
+   "title": "Pubblica il primo aggiornamento",
+   "days": -30,
+   "only": null,
+   "who": "dev",
+   "why": "Correggi ciò che scrivono i giocatori. Se dopo due mesi i download restano fermi, basta tenerlo funzionante.",
+   "source": null
+  }
+ ],
+ "fit": [
+  {
+   "id": "dito",
+   "ask": "Si gioca bene con un dito solo, senza mouse né tastiera?",
+   "bad": "Senza questo, su telefono non regge: va ripensato prima di portarlo."
+  },
+  {
+   "id": "breve",
+   "ask": "Dopo 3 minuti si può chiudere senza perdere niente?",
+   "bad": "Su telefono si gioca a pezzi: serve il salvataggio continuo."
+  },
+  {
+   "id": "leggibile",
+   "ask": "Testi e pulsanti si leggono su uno schermo da 6 pollici?",
+   "bad": "Serve un'interfaccia nuova, non solo rimpicciolita."
+  },
+  {
+   "id": "leggero",
+   "ask": "Gira a 30 immagini al secondo su un telefono da 200 €?",
+   "bad": "Molti telefoni Android sono lenti: chi vede scatti lascia una stella."
+  },
+  {
+   "id": "offline",
+   "ask": "Funziona senza internet?",
+   "bad": "Non è obbligatorio, ma chi paga se lo aspetta."
+  }
+ ],
+ "money": {
+  "net": 0.85,
+  "net_source": "https://support.google.com/googleplay/android-developer/answer/112622",
+  "vat": 1.2,
+  "ads_per_download": [
+   0.005,
+   0.03,
+   0.12
+  ],
+  "ads_basis": "Calcolo di questa skill, non un dato misurato: 2-10 annunci visti in media per ogni persona che scarica (metà apre il gioco una volta sola) per 2,5-12 $ ogni mille annunci in Europa e Nord America.",
+  "ads_source": "https://mores.toponad.com/reports/TopOn%20Global%20Mobile%20Games%20Monetization%20Report%20_%202025%20H1.pdf",
+  "unlock_share": [
+   0.005,
+   0.02,
+   0.05
+  ],
+  "unlock_basis": "Opinione di questa skill: non esiste un dato recente e affidabile su quante persone comprano lo sblocco.",
+  "admob_min_eur": 70,
+  "admob_source": "https://support.google.com/admob/answer/2772208",
+  "paid_share": 0.5,
+  "paid_basis": "Opinione di questa skill: si conta pagato un download su due, perché nel numero di Google entrano anche saldi, Play Pass e giorni gratuiti."
+ },
+ "retention": {
+  "d1": [
+   22,
+   30,
+   40
+  ],
+  "d7": [
+   4,
+   7,
+   12
+  ],
+  "d30": [
+   0.7,
+   1.7,
+   4
+  ],
+  "labels": [
+   "gioco medio",
+   "miglior quarto",
+   "miglior decimo"
+  ],
+  "source": "https://investgame.net/wp-content/uploads/2026/01/2026-01-27-2026-mobile-pc-benchmarks_compressed.pdf",
+  "note": "GameAnalytics, dati 2025, oltre 16.000 giochi"
+ },
+ "cases": [
+  {
+   "game": "Magic Research",
+   "text": "Gioco incrementale a pagamento di una persona sola, uscito prima su Android. Dichiara oltre 400.000 $ in 12 mesi, senza pubblicità e con due post su r/incremental_games. È un caso eccezionale.",
+   "tags": [
+    "incremental",
+    "idle",
+    "clicker"
+   ],
+   "source": "https://dev.to/anulagarwal12/a-solo-game-developer-generated-over-400000-in-12-months-from-his-game-with-only-2-reddit-posts-5ahn",
+   "good": true
+  },
+  {
+   "game": "Yerba Mate Tycoon",
+   "text": "Su Steam a pagamento: 907 copie e 1.723 $. Su telefono gratis, senza pubblicità né acquisti: 6.700 download e circa 4 $ di donazioni.",
+   "tags": [
+    "tycoon",
+    "simulation",
+    "management"
+   ],
+   "source": "https://donislawdev.com/steam-sales-stats-from-my-game-yerba-mate-tycoon-android-ios-release-stats/",
+   "good": false
+  },
+  {
+   "game": "Hue Rings",
+   "text": "In vetrina su App Store per 8 settimane in 139 paesi: un solo acquisto e 2-4 $ di pubblicità in mesi.",
+   "tags": [
+    "puzzle"
+   ],
+   "source": "https://fleonlabs.substack.com/p/learnings-from-an-8-week-app-store",
+   "good": false
+  },
+  {
+   "game": "Gat-Pon",
+   "text": "Gratis con pubblicità su Google Play: circa 500 giocatori e meno di 10 sterline in oltre un anno.",
+   "tags": [
+    "arcade",
+    "casual"
+   ],
+   "source": "https://teckgeck.com/gat-pons-1st-anniversary-the-good-and-bad-of-indie-game-development/",
+   "good": false
+  },
+  {
+   "game": "Tiny Terraces",
+   "text": "A pagamento su Steam e 11 giorni dopo su telefono: il telefono ha portato il 16,8% del netto del primo mese.",
+   "tags": [
+    "cozy",
+    "puzzle",
+    "building"
+   ],
+   "source": "https://www.gamepressure.com/newsroom/how-much-can-you-earn-as-an-indie-dev-tiny-terraces-creator-share/zb889b",
+   "good": true
+  },
+  {
+   "game": "Meteorfall: Krumit's Tale",
+   "text": "A 6,99 $: 92.300 $ netti in circa due mesi, grazie alla vetrina Apple e al pubblico del gioco precedente (2020).",
+   "tags": [
+    "card game",
+    "roguelike",
+    "strategy"
+   ],
+   "source": "https://www.gamedeveloper.com/business/ios-android-sales-deep-dive-meteorfall-krumit-s-tale-",
+   "good": true
+  }
+ ]
+}

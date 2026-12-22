@@ -327,8 +327,17 @@ def schedule_slots(start: dt.date, weeks: int, per_week: dict) -> list[tuple[dt.
     return sorted(out, key=lambda x: (x[0], PLATFORMS.index(x[1])))
 
 
-def subreddit_queue(db: dict) -> list[dict]:
+# communities of one kind of game: only for the games that are of that kind
+SUB_TAGS = {"r/roguelites": {"roguelite", "roguelike", "action roguelike", "roguelike deckbuilder"}, "r/roguelikes": {"roguelike", "traditional roguelike"}, "r/CozyGamers": {"cozy", "relaxing", "farming sim", "life sim"}}
+
+
+def subreddit_queue(db: dict, tags: list[str] | None = None) -> list[dict]:
+    """Where a clip can go on Reddit, best first. With the tags of the game, the genre communities are the ones of that genre."""
     order = {"high": 0, "medium": 1, "low": 2}
+    if tags is not None:
+        low = {t.lower() for t in tags}
+        genre = [s for s in db.get("subreddits", []) if SUB_TAGS.get(s["sub"], set()) & low]
+        return genre + [s for s in subreddit_queue(db) if s["sub"] not in SUB_TAGS]
     subs = [s for s in db.get("subreddits", []) if s.get("fit_for_physics_comedy_roguelite") in ("high", "medium") and s["sub"] not in ("r/gamedev", "r/DestroyMyGame")]
     return sorted(subs, key=lambda s: (order.get(s.get("fit_for_physics_comedy_roguelite"), 3), -(s.get("subscribers_approx") or 0)))
 
@@ -354,12 +363,12 @@ def fits(m: dict, p: str) -> bool:
 
 
 def plan(db: dict, moments: list[dict], start: dt.date, weeks: int, per_week: dict, steam_live: dt.date | None, learn: dict | None = None,
-         itch_live: dt.date | None = None, game: str = "the game", hooks: dict | None = None, note: str | None = None) -> dict:
+         itch_live: dt.date | None = None, game: str = "the game", hooks: dict | None = None, note: str | None = None, tags: list[str] | None = None) -> dict:
     if not moments:
         raise SystemExit("no moments: run `moments` first (hook table in 04-clips.md or [TOP] lines of the runs)")
     w = learned_weights(learn)
     ranked = sorted(moments, key=lambda m: -((m.get("score") or 15) * w.get(m["id"], 1.0)))
-    subs, last_sub = subreddit_queue(db), {}
+    subs, last_sub = subreddit_queue(db, tags), {}
     posts, used, hook_i = [], {}, {}
     slots = schedule_slots(start, weeks, per_week)
     for d, p in slots:
@@ -379,7 +388,7 @@ def plan(db: dict, moments: list[dict], start: dt.date, weeks: int, per_week: di
         itch = bool(itch_live and d >= itch_live)
         cta = (f"Wishlist on Steam: {game}" + (" · free beta on itch.io" if itch else "")) if live else ("Free beta on itch.io" if itch else "Follow: Steam page coming soon")
         post = dict(date=d.isoformat(), platform=p, moment=m["id"], moment_label=m["label"], kind=m.get("kind"), length=LENGTH[p],
-                    hook_a=a[0], hook_b=b[0], caption=a[1], cta=cta, steam_live=live)
+                    hook_a=a[0], hook_b=b[0], caption=a[1], cta=cta, steam_live=live, generic=not own)        # generic: a text of any game, to rewrite
         if p == "reddit":
             sub = next((s for s in subs if (d - last_sub.get(s["sub"], dt.date.min)).days >= COOLDOWN.get(s["sub"], 7)), None)
             if sub:

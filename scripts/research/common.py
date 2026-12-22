@@ -106,8 +106,21 @@ def http_range(url: str, start: int, length: int, *, timeout: float = 30, thrott
         return data, total, r.status
 
 
+# Since 2026-10-24 Steam redirects /appreviews/ to the store home page. /ajaxappreviews/ takes the same parameters and gives the same
+# answer (checked 2026-12-21), so the address is corrected here once, for every tool.
+_REVIEWS_OLD, _REVIEWS_NEW = "https://store.steampowered.com/appreviews/", "https://store.steampowered.com/ajaxappreviews/"
+
+
 def get_json(url: str, **kw):
-    return json.loads(http_get(url, **kw).decode("utf-8", "ignore"))
+    """Parsed JSON. A Steam review answer with success 16 is Steam's own timeout, not "no reviews": asked again, then an error."""
+    if not url.startswith((_REVIEWS_OLD, _REVIEWS_NEW)):
+        return json.loads(http_get(url, **kw).decode("utf-8", "ignore"))
+    for attempt in range(4):
+        d = json.loads(http_get(url.replace(_REVIEWS_OLD, _REVIEWS_NEW, 1), **kw).decode("utf-8", "ignore"))
+        if not (isinstance(d, dict) and d.get("success") == 16):
+            return d
+        time.sleep(0.7 * (attempt + 1))
+    raise TimeoutError("Steam non ha risposto sulle recensioni (success 16)")
 
 
 def get_text(url: str, **kw) -> str:

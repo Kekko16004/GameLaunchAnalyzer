@@ -34,7 +34,8 @@
     }
   ],
   "commands": [
-    { "name": "game-launch-strategist", "file": "commands/game-launch-strategist.md", "onlyHosts": ["gemini"] }
+    { "name": "game-launch-strategist", "file": "commands/game-launch-strategist.md", "onlyHosts": ["gemini"] },
+    { "name": "idea-gioco", "file": "commands/idea-gioco.md" }
   ],
   "commandMarker": "game-launch-strategist|game_launch_strategist",
   "components": [

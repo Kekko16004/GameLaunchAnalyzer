@@ -1,0 +1,720 @@
+{
+ "_comment": "Press, creators, key platforms and trailer channels that take games by small studios. Same fields as promo_events_fallback.json. Contacts are only the ones each publishes for this purpose. odds are [OPINIONE].",
+ "read_on": "2026-12-22",
+ "not_used": [
+  {
+   "name": "Woovit",
+   "why": "chiuso"
+  },
+  {
+   "name": "Drope.me",
+   "why": "passato a un altro marchio, che non spiega nulla agli sviluppatori"
+  },
+  {
+   "name": "Eurogamer.it",
+   "why": "edizione italiana chiusa"
+  }
+ ],
+ "events": [
+  {
+   "key": "alpha_beta_gamer",
+   "name": "Alpha Beta Gamer",
+   "kind": "press",
+   "online": true,
+   "url": "https://www.alphabetagamer.com/contact-us/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "alta",
+   "odds_why": "pubblica più giochi al giorno, solo giochi in sviluppo, e dice di leggere ogni segnalazione (senza garantire la pubblicazione)",
+   "cost": "free",
+   "wants": "Email con i dettagli del gioco e il link alla demo, alla beta o alle iscrizioni; se ci sono, anche video YouTube e immagini. Per il sito il gioco deve essere in sviluppo e provabile gratis dal pubblico; i giochi completi o a pagamento possono finire su uno dei due canali YouTube, con chiave o link",
+   "reach_note": "Pubblico non dichiarato. Almeno 5 giochi pubblicati tra il 19 e il 20 dicembre 2026",
+   "source": "https://www.alphabetagamer.com/contact-us/",
+   "read_on": "2026-12-22",
+   "contact": "Admin@alphabetagamer.com"
+  },
+  {
+   "key": "indie_games_plus",
+   "name": "Indie Games Plus",
+   "kind": "press",
+   "online": true,
+   "url": "https://indiegamesplus.com/contact",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "parla quasi solo di giochi piccoli e strani e invita a scrivere, ma ha circa 3 posti a settimana",
+   "cost": "free",
+   "wants": "Una email alla redazione con il gioco da presentare; la pagina non elenca materiali obbligatori",
+   "reach_note": "Pubblico non dichiarato. 10 articoli tra il 30 novembre e il 21 dicembre 2026, circa 3 a settimana",
+   "source": "https://indiegamesplus.com/contact",
+   "read_on": "2026-12-22",
+   "contact": "editors@indiegamesplus.com"
+  },
+  {
+   "key": "gamesgg_free_listing",
+   "name": "GAMES.GG, scheda gratuita",
+   "kind": "press",
+   "online": true,
+   "url": "https://partners.games.gg/free-listing",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "alta",
+   "odds_why": "è una scheda in un catalogo, non un articolo: facile da avere, ma da sola porta poco",
+   "cost": "free",
+   "wants": "Modulo con nome, email, studio, genere, link al negozio e una frase sul gioco. Accetta anche giochi non ancora usciti",
+   "reach_note": "Il sito dichiara 7 milioni di utenti al mese (dato suo, non verificato). Attesa dichiarata fino a 6 settimane",
+   "source": "https://partners.games.gg/free-listing",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "indie_games_developer",
+   "name": "Indie Games Developer (IGD)",
+   "kind": "press",
+   "online": true,
+   "url": "https://devcentral.indiegamesdeveloper.com/submit-your-game/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "accetta tutti i giochi indie, ma la coda può essere lunga e la pubblicazione non è garantita",
+   "cost": "free",
+   "wants": "Modulo per il gioco e pagina separata per il trailer. Chiedono di aspettare se il gioco è ancora agli inizi",
+   "reach_note": "Pubblico non dichiarato",
+   "source": "https://devcentral.indiegamesdeveloper.com/submit-your-game/",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "buried_treasure",
+   "name": "Buried Treasure (John Walker)",
+   "kind": "press",
+   "online": true,
+   "url": "https://buried-treasure.org/contact/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "released"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "cerca proprio giochi che nessuno nota e dice di guardare tutto, ma pubblica 1-2 volte al mese",
+   "cost": "free",
+   "wants": "Email con link e codice del gioco. Solo giochi finiti o in accesso anticipato: non mandare prima",
+   "reach_note": "Pubblico non dichiarato. Tra il 12 giugno e il 21 dicembre 2026 il feed mostra 9 articoli. L'autore è tra i fondatori di Rock Paper Shotgun",
+   "source": "https://buried-treasure.org/about/",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "indie_game_reviewer",
+   "name": "Indie Game Reviewer",
+   "kind": "press",
+   "online": true,
+   "url": "https://indiegamereviewer.com/?p=1213",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "released"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "recensisce solo indie di ogni genere, ma poco più di una recensione a settimana e solo a gioco finito",
+   "cost": "free",
+   "wants": "Modulo in fondo alla pagina: link al gioco senza protezione oppure due codici, link al trailer e descrizione breve. Vuole il gioco completo, non demo o alpha",
+   "reach_note": "Pubblico non dichiarato. 5 recensioni tra il 27 novembre e il 21 dicembre 2026",
+   "source": "https://indiegamereviewer.com/?p=1213",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "keymailer_partnier",
+   "name": "Keymailer (lato sviluppatori: Partnier)",
+   "kind": "creator_platform",
+   "online": true,
+   "url": "https://www.keymailer.co/pricing",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build",
+    "key"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "il livello gratuito basta per provare, ma le richieste di chiavi vanno filtrate una per una",
+   "cost": "free",
+   "cost_note": "si comincia gratis; i piani a pagamento non servono per provare",
+   "wants": "Un account sviluppatore, il gioco e le chiavi da distribuire ai creator che le chiedono",
+   "reach_note": "Numero di creator non letto su pagine ufficiali",
+   "source": "https://www.keymailer.co/pricing",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "splattercat",
+   "name": "Splattercatgaming",
+   "kind": "creator",
+   "online": true,
+   "url": "https://discord.gg/Splattercatgaming",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "copre indie poco noti e invita a scrivere, ma con quasi un milione di iscritti riceve moltissime proposte",
+   "cost": "free",
+   "wants": "Email di lavoro per proporre il proprio gioco (indirizzo pubblicato nella descrizione del canale). Sul suo Discord ci sono spazi per traguardi, sviluppo e chiavi in regalo",
+   "reach_note": "996 mila iscritti YouTube (elenco Feedspot aggiornato il 17/12/2026)",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "splattercatgaming@gmail.com",
+   "person": true
+  },
+  {
+   "key": "nookrium",
+   "name": "Nookrium",
+   "kind": "creator",
+   "online": true,
+   "url": "https://discord.gg/amuj3Ky",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "media",
+   "odds_why": "un gioco indie al giorno vuol dire molti posti, soprattutto per strategia, simulazione e colonie",
+   "cost": "free",
+   "wants": "Email diretta; sul Discord il canale #share-your-stuff è per i traguardi dei giochi",
+   "reach_note": "190 mila iscritti (Feedspot, 17/12/2026); un video indie nuovo ogni giorno",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true,
+   "match": [
+    "strategy",
+    "simulation",
+    "colony sim",
+    "base building",
+    "automation",
+    "management"
+   ]
+  },
+  {
+   "key": "wanderbots",
+   "name": "Wanderbots",
+   "kind": "creator",
+   "online": true,
+   "url": "https://discord.com/invite/wanderbots",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "gioca soprattutto indie, ma è un canale grande senza una pagina per le proposte",
+   "cost": "free",
+   "wants": "Email di lavoro dal canale; sul Discord #arts-crafts-creations accetta progressi e uscite. Rifiuta i giochi con IA generativa",
+   "reach_note": "522 mila iscritti (Feedspot, 17/12/2026)",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true
+  },
+  {
+   "key": "tasselfoot",
+   "name": "Tasselfoot",
+   "kind": "creator",
+   "online": true,
+   "url": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "è un canale piccolo che invita in modo esplicito gli sviluppatori a scrivere",
+   "cost": "free",
+   "wants": "Gli sviluppatori possono chiedere video guida del gioco o consigli di bilanciamento, per email",
+   "reach_note": "46,7 mila iscritti (Feedspot, 17/12/2026)",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true
+  },
+  {
+   "key": "get_indie_gaming",
+   "name": "Get Indie Gaming",
+   "kind": "creator",
+   "online": true,
+   "url": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "trailer",
+    "steam_page"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "media",
+   "odds_why": "le liste mensili contengono molti giochi piccoli, ma non dice se accetta proposte",
+   "cost": "free",
+   "wants": "Nessuna regola pubblicata: email breve con trailer e pagina Steam, utile per i riepiloghi del mese",
+   "reach_note": "129 mila iscritti (Feedspot, 17/12/2026); riepiloghi mensili e liste di giochi nascosti",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true
+  },
+  {
+   "key": "clemmygames",
+   "name": "ClemmyGames - The Best Of Indie Games",
+   "kind": "creator",
+   "online": true,
+   "url": "https://discord.gg/aU9qp9Y",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "media",
+   "odds_why": "c'è uno spazio aperto dove mettere la pagina Steam, ma è poco frequentato",
+   "cost": "free",
+   "wants": "Sul suo Discord #upcoming-indie-games accetta le pagine Coming Soon e #game-dev-promo i progressi",
+   "reach_note": "195 mila iscritti (Feedspot, 17/12/2026); attività del Discord bassa (luglio 2025)",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true
+  },
+  {
+   "key": "sunnyside_gaming",
+   "name": "Sunnyside Gaming",
+   "kind": "creator",
+   "online": true,
+   "url": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "media",
+   "odds_why": "canale piccolo dedicato ai giochi in arrivo: più facile avere risposta, meno pubblico",
+   "cost": "free",
+   "wants": "Contatto di lavoro per email; copre giochi indie in arrivo su PC e console",
+   "reach_note": "9,4 mila iscritti (Feedspot, 17/12/2026)",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "email nella scheda Informazioni del suo canale YouTube",
+   "person": true
+  },
+  {
+   "key": "northernlion",
+   "name": "Northernlion",
+   "kind": "creator",
+   "online": true,
+   "url": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "canale enorme e nessun modo dichiarato per proporsi",
+   "cost": "free",
+   "reach_note": "1,4 milioni di iscritti (Feedspot, 17/12/2026); video ogni giorno",
+   "source": "https://videos.feedspot.com/indie_games_youtube_channels/",
+   "read_on": "2026-12-22",
+   "contact": "northernlionbusiness@gmail.com",
+   "person": true,
+   "active": false
+  },
+  {
+   "key": "indiegameinn",
+   "name": "IndieGameInn",
+   "kind": "trailer_channel",
+   "online": true,
+   "url": "https://forms.gle/HgtuT2kj7Z3bsTPA9",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "alta",
+   "odds_why": "dice di pubblicare tutto ciò che rispetta le regole, ma il canale è nuovo e il pubblico è sconosciuto",
+   "cost": "free",
+   "wants": "Un video fatto dallo sviluppatore che spiega il gioco, non un trailer né un devlog, con la frase di ringraziamento richiesta e il titolo nel formato indicato",
+   "reach_note": "Iscritti non pubblicati; progetto nato nel giugno 2026",
+   "source": "https://itch.io/t/6519176/a-new-free-platform-to-show-indie-games-to-players",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "indie_games_hub",
+   "name": "Indie Games Hub",
+   "kind": "trailer_channel",
+   "online": true,
+   "url": "https://www.youtube.com/@IndieGamesHub",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "media",
+   "odds": "media",
+   "odds_why": "nei casi raccolti ci sono giochi piccoli, ma le regole per proporsi non sono scritte",
+   "cost": "free",
+   "wants": "come proporsi non è scritto in nessuna pagina letta: cerca l'email nella scheda Informazioni del canale",
+   "reach_note": "trailer da 59.000 a 71.000 visualizzazioni; un gioco è passato da 3.400 a 7.400 wishlist in una settimana, ma un altro sviluppatore ne ha avute circa 100",
+   "source": "https://www.youtube.com/@IndieGamesHub",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "gametrailers",
+   "name": "GameTrailers",
+   "kind": "trailer_channel",
+   "online": true,
+   "url": "https://www.youtube.com/@GameTrailers",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "media",
+   "odds_why": "nei casi raccolti ci sono giochi piccoli, ma le regole per proporsi non sono scritte",
+   "cost": "free",
+   "wants": "come proporsi non è scritto in nessuna pagina letta: cerca l'email nella scheda Informazioni del canale",
+   "reach_note": "Koromi, 257.000 visualizzazioni e 2.300 wishlist (numeri dell'autore)",
+   "source": "https://www.youtube.com/@GameTrailers",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "ign",
+   "name": "IGN (canale trailer)",
+   "kind": "trailer_channel",
+   "online": true,
+   "url": "https://www.ign.com/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "trailer",
+    "press_kit",
+    "steam_page"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "i casi riusciti avevano già un post virale o oltre 100.000 wishlist prima di scrivere",
+   "cost": "free",
+   "wants": "Email al redattore del genere con nome, prova che il gioco piace (numeri dei post), paragone in una riga, link a trailer, press kit e Steam, e offerta di esclusiva",
+   "reach_note": "Casi del 2022: oltre 400.000 visualizzazioni per Paranormal Tales, 2,7 milioni in 6 giorni per Blight: Survival",
+   "source": "https://howtomarketagame.com/2022/11/10/how-to-get-covered-by-ign/",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "pc_gamer",
+   "name": "PC Gamer",
+   "kind": "press",
+   "online": true,
+   "url": "https://www.pcgamer.com/contact-us/",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "testata enorme senza una via dedicata agli indie: serve una notizia vera, non un annuncio",
+   "cost": "free",
+   "wants": "Email alla redazione; la pagina non spiega come proporre un gioco. tips@pcgamer.com è per notizie verificabili, non per presentare giochi",
+   "reach_note": "Pubblico non dichiarato nelle pagine lette",
+   "source": "https://www.pcgamer.com/contact-us/",
+   "read_on": "2026-12-22",
+   "contact": "editors@pcgamer.com"
+  },
+  {
+   "key": "lurkit",
+   "name": "Lurkit",
+   "kind": "creator_platform",
+   "online": true,
+   "url": "https://www.lurkit.gg/pricing",
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "build",
+    "key"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "reach_tier": "piccola",
+   "odds": "bassa",
+   "odds_why": "costa oltre 2.000 $ l'anno: raramente conviene a un piccolo studio",
+   "cost": "paid",
+   "cost_note": "Piano Indie 179 $ al mese con pagamento annuale (2.148 $ l'anno) o 224 $ al mese, IVA esclusa, un solo gioco; 20% in più sui compensi ai creator. Nessun piano gratis nella pagina",
+   "reach_note": "Numero di creator non letto",
+   "source": "https://www.lurkit.gg/pricing",
+   "read_on": "2026-12-22",
+   "active": false
+  },
+  {
+   "key": "multiplayer_it",
+   "team_country": "IT",
+   "lang": "it",
+   "kind": "italian",
+   "name": "Multiplayer.it",
+   "url": "https://multiplayer.it/contatti/",
+   "reach_tier": "alta",
+   "odds": "media",
+   "odds_why": "ha un indirizzo apposta per i comunicati e parla di giochi italiani, senza garanzie",
+   "contact": "indirizzo per i comunicati nella pagina contatti",
+   "wants": "comunicato breve in italiano con trailer, immagini e link",
+   "source": "https://multiplayer.it/contatti/",
+   "online": true,
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "cost": "free",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "ign_italia",
+   "team_country": "IT",
+   "lang": "it",
+   "kind": "italian",
+   "name": "IGN Italia",
+   "url": "https://it.ign.com/contact",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "testata grande: un gioco sconosciuto passa solo con una notizia forte",
+   "contact": "redazione@ign.com",
+   "wants": "comunicato breve in italiano, meglio con la demo già online",
+   "source": "https://it.ign.com/contact",
+   "online": true,
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "cost": "free",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "everyeye_it",
+   "team_country": "IT",
+   "lang": "it",
+   "kind": "italian",
+   "name": "Everyeye.it",
+   "url": "https://www.everyeye.it/contatti/",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "testata grande; il contatto non si è potuto controllare [DA VERIFICARE]",
+   "wants": "comunicato breve in italiano",
+   "source": "https://www.everyeye.it/contatti/",
+   "online": true,
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "cost": "free",
+   "read_on": "2026-12-22"
+  },
+  {
+   "key": "spaziogames_it",
+   "team_country": "IT",
+   "lang": "it",
+   "kind": "italian",
+   "name": "SpazioGames",
+   "url": "https://www.spaziogames.it/contatti",
+   "reach_tier": "alta",
+   "odds": "bassa",
+   "odds_why": "testata grande; il contatto non si è potuto controllare [DA VERIFICARE]",
+   "wants": "comunicato breve in italiano",
+   "source": "https://www.spaziogames.it/contatti",
+   "online": true,
+   "recurrence": "rolling",
+   "pattern": {
+    "text": ""
+   },
+   "requires": [
+    "steam_page",
+    "trailer"
+   ],
+   "stages": [
+    "rolling"
+   ],
+   "fit": "any",
+   "cost": "free",
+   "read_on": "2026-12-22"
+  }
+ ]
+}

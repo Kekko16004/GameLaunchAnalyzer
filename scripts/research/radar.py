@@ -172,7 +172,9 @@ def plan(home, today, n, cadence, profiles):
         add("calibrate", batch, [*cohort, "calibrate", "--dataset", ds, "--market-dir", market,
                                  "--out", cal], ("cohorts",))
         add("metro", batch, [*cohort, "metro", "--dataset", ds, "--calibration", cal], ("calibrate", *news))
+        add("forecast", week, [HERE / "forecast.py", "train", "--today", day])
     if cadence != "weekly":
+        add("base", day, [HERE / "steam_base.py", "--today", day, "daily"])
         add("demo_intake", day, [HERE / "demo_intake.py", "--days", 1])
         add("players", day, [*tracker, "snapshot", "--players-only"])
         add("snapshots", day, [*tracker, "snapshot"])
@@ -190,7 +192,7 @@ def plan(home, today, n, cadence, profiles):
                 deps = (key,)
             features = root / "prelaunch.json"
             raw = root / "_raw"
-            score = ()
+            score, seen = (), ()
             if features.is_file() or (raw / "radar-score.json").is_file():
                 try:
                     feature_id = hashlib.sha256(features.read_bytes()).hexdigest() if features.exists() else "missing"
@@ -199,12 +201,18 @@ def plan(home, today, n, cadence, profiles):
                 score = (prefix + "score",)
                 add(score[0], batch + ":" + feature_id, [*cohort, "score", "--calibration", cal,
                     "--features", features, "-o", raw / "metro.radar-pending.json"], ("metro",), root)
+                if features.is_file():      # needs no local archive: without a model of its own it uses the one shipped with the skill
+                    ahead = prefix + "forecast"
+                    add(ahead, week + ":" + feature_id, [HERE / "forecast.py", "--today", day, "predict", "--game", features,
+                                                         "-o", raw / "forecast.json", "--md", raw / "forecast.md"], root=root, observes=("forecast",))
+                    seen = (ahead,)
+                    add(prefix + "lock", week + ":" + feature_id, [HERE / "predictions.py", "--launch-dir", root, "--today", day, "sync", "--only", "forecast"], (ahead,), root)
             # With project features, never register a prediction before refreshing its score.
             add(prefix + "predictions", week, [HERE / "predictions.py", "--launch-dir", root,
                                                "--today", day, "sync"], score, root)
             add(prefix + "moves", batch, [HERE / "top_moves.py", "apply", "--launch-dir", root,
                                          "--calibration", cal, "--today", day],
-                deps + ("metro", prefix + "predictions"), root, observes=score)
+                deps + ("metro", prefix + "predictions"), root, observes=score + seen)
         observed = shared + tuple(s.key for s in steps if s.key.startswith(prefix))
         add(prefix + "status", day, [HERE / "status_page.py", "--launch-dir", root,
                                     "--today", day], root=root, observes=observed)

@@ -34,11 +34,17 @@ ed = se.parse_nextfest_edition(PAGES["https://partner.steamgames.com/doc/marketi
 assert ed["registration_deadline"] == "2027-01-10" and ["2027-01-18", "Steam pulls trailers for the official Next Fest trailer."] in ed["milestones"]
 assert any(d == "2027-03-01" for d, _ in ed["milestones"]) and any(d == "2026-12-08" for d, _ in ed["milestones"])
 
+# ---- Valve cancelled an edition and changed the way it writes the sales (read on 2026-12-22)
+raw = PAGES["https://partner.steamgames.com/doc/marketing/upcoming_events"]
+x = {e["key"]: e for e in se.parse_page(raw.replace("February 22 - March 1, 2027", "February 22 - March 1, 2027 | CANCELLED").replace("17 December, 2026 - 4 January, 2027", "December 17, 2026 - January 4, 2027"))}
+assert x["nextfest_feb_2027"]["status"] == "annullato" and x["nextfest_feb_2027"]["start"] is None and x["nextfest_june_2027"]["start"] == "2027-06-14"
+assert x["winter_sale_2026"]["start"] == "2026-12-17" and x["winter_sale_2026"]["end"] == "2027-01-04"
+
 # ---- merge with the curated fallback
 fb = se.load_fallback()
 assert all(e["kind"] in se.KINDS for e in fb["events"]) and fb["read_on"]
 for e in fb["events"]:
-    assert (e["start"] is None) == (e["status"] == "DA VERIFICARE"), e["key"]          # no invented days
+    assert (e["start"] is None) == (e["status"] in ("DA VERIFICARE", "annullato")), e["key"]          # no invented days
     if e["start"] is None:
         assert e.get("pattern"), e["key"]
 m = {e["key"]: e for e in se.merge(live, fb["events"])}
@@ -50,7 +56,7 @@ assert "di solito" in m["autumn_sale_2027"]["pattern"]
 data = se.fetch(rate=0, today=D(2026, 10, 17))
 assert data["parser"] == "live" and data["read_on"] == "2026-10-17"
 f = {e["key"]: e for e in data["events"]}
-assert f["nextfest_feb_2027"]["registration_deadline"] == "2027-01-10" and f["nextfest_feb_2027"]["milestones"][0][0] == "2027-01-10"   # curated Italian wording kept
+assert f["nextfest_feb_2027"]["registration_deadline"] == "2027-01-10" and any(m[0] == "2027-01-10" for m in f["nextfest_feb_2027"]["milestones"])   # a confirmed page wins over "annullato" in the fallback
 assert any("nextfest/feb_2027" in c for c in calls)
 saved = PAGES["https://partner.steamgames.com/doc/marketing/upcoming_events"]
 PAGES["https://partner.steamgames.com/doc/marketing/upcoming_events"] = "<html>new layout</html>"

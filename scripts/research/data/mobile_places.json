@@ -1,0 +1,872 @@
+{
+ "_comment": "Free places for a mobile game. Checked by hand at the official page on read_on; checked=false means the page could not be read. Re-check the link before using it.",
+ "read_on": "2026-12-22",
+ "closed": [
+  {
+   "name": "TouchArcade",
+   "why": "Il sito ha chiuso."
+  },
+  {
+   "name": "IMGA",
+   "why": "Il sito è fermo al 2020."
+  },
+  {
+   "name": "Google Indie Games Accelerator e Festival",
+   "why": "Nessuna edizione aperta."
+  },
+  {
+   "name": "Google Indie Games Fund",
+   "why": "Non accetta studi italiani."
+  },
+  {
+   "name": "Amazon Appstore",
+   "why": "Non esiste più sui normali telefoni Android."
+  },
+  {
+   "name": "Pocket Gamer Awards",
+   "why": "Vince chi ha già una community numerosa."
+  },
+  {
+   "name": "Voodoo, Homa, Azur, Supersonic",
+   "why": "Cercano giochi gratuiti di massa e scartano quasi tutto."
+  }
+ ],
+ "places": [
+  {
+   "id": "reddit_playmygame",
+   "name": "r/playmygame",
+   "kind": "community",
+   "when": "prova",
+   "days": -90,
+   "only": null,
+   "gives": "Commenti e primi giocatori: persone disposte a provare giochi di altri sviluppatori.",
+   "asks": [
+    "Leggere le regole della community prima di scrivere: da qui non si sono potute leggere"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.reddit.com/r/playmygame/",
+   "platform": [
+    "android",
+    "ios",
+    "web"
+   ],
+   "chance": "media",
+   "why": "Più utile per ricevere commenti che per trovare giocatori fedeli.",
+   "source": "https://www.reddit.com/r/playmygame/",
+   "read_on": "2026-12-22",
+   "checked": false
+  },
+  {
+   "id": "crazygames",
+   "name": "CrazyGames (versione per browser)",
+   "kind": "browser",
+   "when": "prova",
+   "days": -120,
+   "only": "web",
+   "gives": "Prova con giocatori veri per 7-21 giorni, dati su tempo di gioco e ritorno, poi eventuale guadagno dalla pubblicità.",
+   "asks": [
+    "Primo caricamento entro 50 MB",
+    "Contenuti adatti dai 12 anni",
+    "Descrizione, comandi, immagini e video di copertina",
+    "Integrazione dei loro strumenti solo se il gioco passa la prova"
+   ],
+   "cost": "gratis; pagamento mensile da 100 euro in su, quota non pubblicata nella documentazione",
+   "deadline": null,
+   "url": "https://developer.crazygames.com/games",
+   "platform": [
+    "web"
+   ],
+   "chance": "alta",
+   "why": "Procedura chiara e aperta, nessun obbligo di esclusiva trovato nelle domande frequenti e dati gratuiti utili prima del lancio mobile. Serve una versione per browser leggera; durante la prova non si guadagna.",
+   "source": "https://docs.crazygames.com/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "poki",
+   "name": "Poki (versione per browser)",
+   "kind": "browser",
+   "when": "prova",
+   "days": -120,
+   "only": "web",
+   "gives": "Prove con giocatori veri, inclusa una su circa 10.000 persone, e possibile accordo con promozione.",
+   "asks": [
+    "Dati dell’autore e collegamento al gioco",
+    "Superare le prove con i giocatori",
+    "Di norma esclusiva sul web per 5 anni"
+   ],
+   "cost": "gratis; compenso a percentuale oppure somma fissa",
+   "deadline": null,
+   "url": "https://developers.poki.com/guide/share",
+   "platform": [
+    "web"
+   ],
+   "chance": "media",
+   "why": "Pubblico enorme, oltre 100 milioni di giocatori al mese, ma selezione severa. L’esclusiva riguarda il web, compresi Discord e YouTube Playables; Steam e negozi mobili restano liberi. Provare Poki prima degli altri siti web se si vuole l’accordo migliore.",
+   "source": "https://developers.poki.com/guide/revenue-deal-types",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "reddit_webgames",
+   "name": "r/WebGames",
+   "kind": "community",
+   "when": "prova",
+   "days": -90,
+   "only": "web",
+   "gives": "Commenti e primi giocatori: giocatori di giochi per browser.",
+   "asks": [
+    "Leggere le regole della community prima di scrivere: da qui non si sono potute leggere"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.reddit.com/r/WebGames/",
+   "platform": [
+    "web"
+   ],
+   "chance": "media",
+   "why": "Adatta solo se esiste una versione per browser.",
+   "source": "https://www.reddit.com/r/WebGames/",
+   "read_on": "2026-12-22",
+   "checked": false
+  },
+  {
+   "id": "itch_io",
+   "name": "itch.io (pagina e file Android)",
+   "kind": "store",
+   "when": "prova",
+   "days": -120,
+   "only": null,
+   "gives": "Pagina propria, prove con giocatori appassionati e vendita diretta.",
+   "asks": [
+    "Pagina con immagini e descrizione",
+    "File Android o versione per browser"
+   ],
+   "cost": "gratis; quota per il sito a scelta dell’autore, non ricontrollata",
+   "deadline": null,
+   "url": "https://itch.io/docs/creators/getting-started",
+   "platform": [
+    "android",
+    "web"
+   ],
+   "chance": "alta",
+   "why": "Si pubblica subito, senza selezione. Utile per prove e commenti, poco per avere download su telefono.",
+   "source": "https://itch.io/docs/creators/getting-started",
+   "read_on": "2026-12-22",
+   "checked": false
+  },
+  {
+   "id": "pub_snapbreak",
+   "name": "Snapbreak",
+   "kind": "publisher",
+   "when": "editore",
+   "days": -300,
+   "only": "port",
+   "gives": "Porta il gioco da PC a mobile a sue spese e lo pubblica; divide i ricavi a metà dal primo giorno per 5 anni.",
+   "asks": [
+    "Email al contatto commerciale con il gioco"
+   ],
+   "cost": "nessun costo per lo sviluppatore",
+   "deadline": null,
+   "url": "https://www.snapbreak.com/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "È l’editore più adatto ai giochi già su Steam: condizioni pubbliche e lavoro di adattamento incluso. Sceglie però pochi titoli, circa 20 in tutto, spesso già apprezzati.",
+   "source": "https://www.snapbreak.com/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "pub_noodlecake",
+   "name": "Noodlecake",
+   "kind": "publisher",
+   "when": "editore",
+   "days": -240,
+   "only": null,
+   "gives": "Pubblicazione mobile, aiuto nello sviluppo, promozione e assistenza.",
+   "asks": [
+    "Email con descrizione breve",
+    "Versione Android provabile o TestFlight",
+    "Video che mostra subito il gioco",
+    "Attendere almeno una settimana"
+   ],
+   "cost": "nessun costo indicato; quota da concordare",
+   "deadline": null,
+   "url": "https://noodlecake.com/publishing/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Istruzioni chiare e apertura dichiarata ai piccoli autori. Va contattato prima dell’uscita: non ripubblica giochi già usciti.",
+   "source": "https://noodlecake.com/publishing/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "pub_playdigious",
+   "name": "Playdigious",
+   "kind": "publisher",
+   "when": "editore",
+   "days": -300,
+   "only": "port_hit",
+   "gives": "Adattamento da PC a mobile, pubblicazione e rapporti con Apple e Google.",
+   "asks": [
+    "Contatto dalla pagina, voce «Business»"
+   ],
+   "cost": "nessun costo indicato",
+   "deadline": null,
+   "url": "https://playdigious.com/contact?type=business",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "bassa",
+   "why": "Il catalogo è fatto di successi come Dead Cells e Loop Hero: serve prima un gioco con ottimi risultati su Steam.",
+   "source": "https://playdigious.com/about",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "pub_crazylabs",
+   "name": "CrazyLabs",
+   "kind": "publisher",
+   "when": "editore",
+   "days": -180,
+   "only": "free",
+   "gives": "Prova del gioco, consigli e pubblicazione se i dati sono buoni.",
+   "asks": [
+    "Versione giocabile, pagina del negozio, video o portfolio",
+    "Dati dello studio"
+   ],
+   "cost": "nessun costo indicato",
+   "deadline": null,
+   "url": "https://www.crazylabs.com/submit-your-game",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Modulo aperto e breve, accetta anche un semplice video. Contatta solo se interessato e cerca giochi di massa con pubblicità, non giochi a pagamento.",
+   "source": "https://www.crazylabs.com/submit-your-game",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "big_indie_pitch_london_2027",
+   "name": "Big Indie Pitch mobile – Londra 2027",
+   "kind": "evento",
+   "when": "evento",
+   "days": null,
+   "only": null,
+   "gives": "Cinque minuti con ogni gruppo di esperti, commenti sul gioco e citazione di tutti i partecipanti in un articolo di Pocket Gamer; più spazio ai primi tre.",
+   "asks": [
+    "Iscrizione a Pocket Gamer Connects Londra",
+    "Presenza a Londra il 18 gennaio 2027, ore 14-17",
+    "Presentazione in inglese",
+    "Gioco mostrabile su telefono o portatile"
+   ],
+   "cost": "gara gratis, ma serve il biglietto dell’evento più viaggio e alloggio",
+   "deadline": "2027-01-05",
+   "url": "https://forms.gle/bxLoq2pyH46RCS876",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Ci sono circa 15 posti e chi viene scelto ottiene sempre un articolo. L’ostacolo è il costo del viaggio: conviene solo se si vince uno dei biglietti gratuiti o se l’evento serve anche per incontrare editori.",
+   "source": "https://www.pgconnects.com/london/the-big-indie-pitch-mobile-edition/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "pgc_indie_tickets",
+   "name": "Pocket Gamer Connects – Biglietti e tavoli gratis per indipendenti",
+   "kind": "evento",
+   "when": "evento",
+   "days": null,
+   "only": null,
+   "gives": "Biglietto gratuito e, se scelti, tavolo per mostrare il gioco.",
+   "asks": [
+    "Scelta dell’evento",
+    "Dati dello studio",
+    "Collegamento o immagini del gioco",
+    "Livello di inglese"
+   ],
+   "cost": "partecipazione gratis; viaggio e alloggio a carico proprio",
+   "deadline": null,
+   "url": "https://forms.gle/7SeYQYSQ8oWWqTvSA",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "I biglietti sono estratti fino a esaurimento tra piccoli studi. Barcellona a giugno 2027 è la tappa più comoda dall’Italia.",
+   "source": "https://www.pgconnects.com/london/the-big-indie-zone/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "gwb_awards",
+   "name": "GWB Game Awards (Tencent)",
+   "kind": "evento",
+   "when": "evento",
+   "days": null,
+   "only": null,
+   "gives": "Premi in denaro da 1.000 a 10.000 dollari e presenza in eventi promozionali.",
+   "asks": [
+    "Versione giocabile per 5-10 giudici",
+    "Dichiarazione dell’uso di intelligenza artificiale",
+    "Diritti su tutti i contenuti"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://gameinstitute.tencent.com/awards2026",
+   "platform": [
+    "android",
+    "ios",
+    "web"
+   ],
+   "chance": "media",
+   "why": "Iscrizione gratuita, tutto online e una categoria fatta apposta per chi lavora da solo o quasi. Concorrenza mondiale; l’edizione 2027 non è ancora annunciata, guardare da aprile.",
+   "source": "https://gameinstitute.tencent.com/awards2026/rule",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "svilupparty",
+   "name": "Svilupparty 2027 (Bologna)",
+   "kind": "evento",
+   "when": "evento",
+   "days": null,
+   "only": null,
+   "gives": "Postazione per far provare il gioco al pubblico, presentazione sul palco e contatti con sviluppatori italiani.",
+   "asks": [
+    "Tesseramento come socio sviluppatore",
+    "Modulo per presentare il progetto",
+    "Portare telefono, computer e materiali propri"
+   ],
+   "cost": "tesseramento a pagamento (quota 2027 non pubblicata) più viaggio",
+   "deadline": null,
+   "url": "https://www.ipid.dev/call-for-projects/",
+   "platform": [
+    "android",
+    "ios",
+    "web"
+   ],
+   "chance": "alta",
+   "why": "Si svolge il 7-8-9 maggio 2027 a Bologna e i posti vanno a esaurimento, senza una selezione severa. Gli organizzatori consigliavano di iscriversi entro metà aprile. Porta più commenti e contatti che installazioni.",
+   "source": "https://www.ipid.dev/tesseramento-diventa-socio/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "first_playable",
+   "name": "First Playable (Firenze)",
+   "kind": "evento",
+   "when": "evento",
+   "days": null,
+   "only": null,
+   "gives": "Incontri con editori internazionali e, nei mesi prima, consulenze online gratuite.",
+   "asks": [
+    "Presentazione del progetto",
+    "Iscrizione all’evento",
+    "Prenotazione delle consulenze sul sito"
+   ],
+   "cost": "consulenze gratis nel 2026; prezzo dell’ingresso non verificato",
+   "deadline": null,
+   "url": "https://firstplayable.it/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Serve per trovare un editore, non giocatori. Le consulenze gratuite del 2026 si aprivano a fine marzo; date 2027 non pubblicate.",
+   "source": "https://iideassociation.com/en/the-first-playable-coaching-mentoring-programme-for-emerging-game-development-studios-is-about-to-start/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_preregistration",
+   "name": "Google Play: Preregistrazione",
+   "kind": "store",
+   "when": "prima",
+   "days": -60,
+   "only": null,
+   "gives": "Pagina del gioco visibile prima dell’uscita; al lancio chi si è registrato riceve un avviso e, sui dispositivi adatti, l’installazione automatica.",
+   "asks": [
+    "Dati sul contenuto del gioco compilati",
+    "Lancio entro 90 giorni dall’apertura in ogni paese",
+    "Per account personali creati dopo il 13 novembre 2023: prima vanno superati i test obbligatori",
+    "Consigliata una prova con utenti"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://support.google.com/googleplay/android-developer/answer/9859047?hl=en",
+   "platform": [
+    "android"
+   ],
+   "chance": "alta",
+   "why": "La attiva lo sviluppatore da solo, senza selezione. Da sola non porta pubblico: serve a raccogliere chi arriva da articoli, Reddit e video prima dell’uscita.",
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859047?hl=en",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_indie_corner",
+   "name": "Google Play: Indie Corner (richiesta di vetrina)",
+   "kind": "store",
+   "when": "prima",
+   "days": -56,
+   "only": null,
+   "gives": "Possibile presenza nella raccolta Indie Corner del Play Store, dedicata a giochi nuovi o originali fatti da piccoli team.",
+   "asks": [
+    "Voto medio degli utenti di almeno 3,8",
+    "Nome del gioco e identificativo del pacchetto",
+    "Modello di guadagno",
+    "Data di lancio completa: inviare solo se il lancio è entro 10 settimane",
+    "Telefono e/o tablet supportati"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://support.google.com/googleplay/contact/indie_corners?hl=en",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "È il modulo di Google più adatto a uno sviluppatore da solo: chiede poco e il limite di dimensione lo favorisce. Però Google sceglie a mano, risponde solo se serve, e il voto 3,8 va raggiunto prima. Per i giochi appena usciti la vetrina arriva 1-2 mesi dopo il lancio.",
+   "source": "https://support.google.com/googleplay/contact/indie_corners?hl=en",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_featuring_nomination",
+   "name": "Google Play: Candidatura di un nuovo lancio alla vetrina",
+   "kind": "store",
+   "when": "prima",
+   "days": -56,
+   "only": null,
+   "gives": "Possibile spazio in evidenza sul Play Store per un gioco nuovo.",
+   "asks": [
+    "Invio almeno 3 settimane prima della data voluta; il modulo indica 8 settimane per i titoli appena lanciati",
+    "File del gioco già caricato in Play Console",
+    "Voto minimo 3,8 per i giochi",
+    "Lancio contemporaneo sulle principali piattaforme mobili",
+    "Scheda e contenuti tradotti nei mercati scelti"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://support.google.com/googleplay/contact/featuring_review?hl=en",
+   "platform": [
+    "android"
+   ],
+   "chance": "bassa",
+   "why": "Il modulo è aperto a tutti, ma si concorre con studi grandi e viene chiesto il lancio contemporaneo sulle principali piattaforme mobili: chi esce solo su Android parte svantaggiato. Costa pochi minuti, quindi conviene inviarlo comunque se si hanno i requisiti.",
+   "source": "https://support.google.com/googleplay/contact/featuring_review?hl=en",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "apple_featuring",
+   "name": "App Store: Candidatura alla vetrina",
+   "kind": "store",
+   "when": "prima",
+   "days": -60,
+   "only": "ios",
+   "gives": "Possibile presenza nella pagina Oggi, nelle raccolte o come Gioco del giorno.",
+   "asks": [
+    "Account sviluppatore Apple",
+    "Compilare la candidatura in App Store Connect",
+    "Almeno 2 settimane di anticipo, meglio fino a 3 mesi",
+    "Traduzioni e pagina curata"
+   ],
+   "cost": "candidatura gratis; serve l’iscrizione annuale a pagamento al programma sviluppatori Apple",
+   "deadline": null,
+   "url": "https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/",
+   "platform": [
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Apple dichiara di guardare anche ai piccoli autori e accetta candidature per ogni novità. La concorrenza è alta e contano molto grafica, originalità e traduzioni. Ha senso solo quando esiste la versione iPhone.",
+   "source": "https://developer.apple.com/app-store/getting-featured/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "apple_preorders",
+   "name": "App Store: Preordini",
+   "kind": "store",
+   "when": "prima",
+   "days": -60,
+   "only": "ios",
+   "gives": "Pagina pubblica prima dell’uscita, con scaricamento automatico il giorno del lancio.",
+   "asks": [
+    "Gioco già controllato da Apple",
+    "Data di uscita prevista",
+    "Scelta dei paesi"
+   ],
+   "cost": "gratis; serve l’iscrizione annuale a pagamento al programma sviluppatori Apple",
+   "deadline": null,
+   "url": "https://developer.apple.com/app-store/pre-orders/",
+   "platform": [
+    "ios"
+   ],
+   "chance": "alta",
+   "why": "Si attiva da soli. Serve a raccogliere interesse già esistente, non a crearlo.",
+   "source": "https://developer.apple.com/app-store/pre-orders/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "minireview",
+   "name": "MiniReview",
+   "kind": "stampa",
+   "when": "prima",
+   "days": -21,
+   "only": null,
+   "gives": "Scheda e possibile recensione su sito e app usati da chi cerca bei giochi mobili.",
+   "asks": [
+    "Email di contatto con il gioco e i collegamenti ai negozi (nessun modulo per sviluppatori trovato)"
+   ],
+   "cost": "gratis; recensioni e schede non si vendono, la pubblicità è a parte",
+   "deadline": null,
+   "url": "https://minireview.io/about",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "È il pubblico più adatto: il sito dichiara oltre 400.000 utenti e 75.000 installazioni al mese generate per i giochi trattati. La scelta è della redazione e i criteri di invio non sono scritti.",
+   "source": "https://minireview.io/blog/updates/advertise",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "droid_gamers",
+   "name": "Droid Gamers",
+   "kind": "stampa",
+   "when": "prima",
+   "days": -14,
+   "only": null,
+   "gives": "Notizia o recensione su un sito dedicato ai giochi Android.",
+   "asks": [
+    "Email con video, immagini e informazioni",
+    "File Android allegato o scaricabile",
+    "Collegamenti ad articoli già usciti"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.droidgamers.com/contact-us/",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Pubblico giusto e a dicembre 2026 parla ancora di piccoli giochi indipendenti. Riceve oltre 150 email a settimana e avverte che la possibilità è bassa: servono materiali completi.",
+   "source": "https://www.droidgamers.com/contact-us/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "pocket_gamer",
+   "name": "Pocket Gamer",
+   "kind": "stampa",
+   "when": "prima",
+   "days": -21,
+   "only": null,
+   "gives": "Notizia, anteprima o recensione sul sito mobile storico in inglese.",
+   "asks": [
+    "Email con informazioni, video e immagini",
+    "Codice gratuito o file Android, prima dell’uscita",
+    "Eventuali articoli già usciti"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.pocketgamer.com/pages/contact-us/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Leggono tutto ma non recensiscono tutto. Pubblicano spesso liste di nuovi giochi e il loro sito dà istruzioni precise per farsi notare.",
+   "source": "https://www.pocketgamer.com/pages/contact-us/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "gamingonphone",
+   "name": "GamingonPhone",
+   "kind": "stampa",
+   "when": "prima",
+   "days": -14,
+   "only": null,
+   "gives": "Notizia, intervista o presenza nelle liste delle uscite mensili e dei giochi portati da PC a mobile.",
+   "asks": [
+    "Email alla redazione con informazioni e materiali"
+   ],
+   "cost": "gratis per la redazione; articoli sponsorizzati a parte",
+   "deadline": null,
+   "url": "https://gamingonphone.com/contact-gamingonphone/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Sito solo mobile, molto attivo, promette risposta entro 72 ore e ha una pagina fissa sui giochi arrivati da PC e console: adatta ai giochi portati da Steam.",
+   "source": "https://gamingonphone.com/contact-gamingonphone/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "yt_techzamazing",
+   "name": "Techzamazing (YouTube)",
+   "kind": "creator",
+   "when": "prima",
+   "days": -14,
+   "only": null,
+   "gives": "Video di gioco su un canale che pubblica più volte al giorno.",
+   "asks": [
+    "Email all’indirizzo indicato nella descrizione del canale"
+   ],
+   "cost": "non dichiarato; chiedere se è gratuito prima di accettare",
+   "deadline": null,
+   "url": "https://www.youtube.com/@Techzamazing/about",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Invita per iscritto sviluppatori ed editori a contattarlo e ha pubblicato il 21 dicembre 2026. Sono però video di gioco e guide, soprattutto su titoli famosi.",
+   "source": "https://www.youtube.com/@Techzamazing/about",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "tuttoandroid",
+   "name": "TuttoAndroid",
+   "kind": "stampa",
+   "when": "uscita",
+   "days": 0,
+   "only": null,
+   "gives": "Possibile segnalazione su un sito italiano dedicato ad Android, con sezione giochi.",
+   "asks": [
+    "Email di segnalazione notizia"
+   ],
+   "cost": "gratis; non vendono collegamenti né articoli ospiti",
+   "deadline": null,
+   "url": "https://www.tuttoandroid.net/contatti/",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Pubblico italiano con telefono Android, esattamente quello cercato. Nessuna istruzione specifica per i giochi, quindi serve una notizia breve e pronta.",
+   "source": "https://www.tuttoandroid.net/contatti/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "multiplayer_it",
+   "name": "Multiplayer.it",
+   "kind": "stampa",
+   "when": "uscita",
+   "days": 0,
+   "only": null,
+   "gives": "Possibile notizia su un grande sito italiano di videogiochi.",
+   "asks": [
+    "Comunicato e materiali all’indirizzo della redazione"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://multiplayer.it/contatti/",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "chance": "media",
+   "why": "Ha un indirizzo apposta per i comunicati e segue Svilupparty e i giochi italiani: la storia dell’autore italiano è l’aggancio migliore. Porta soprattutto visibilità in Italia.",
+   "source": "https://multiplayer.it/contatti/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "reddit_androidgaming",
+   "name": "r/AndroidGaming",
+   "kind": "community",
+   "when": "uscita",
+   "days": 0,
+   "only": null,
+   "gives": "Commenti e primi giocatori: giocatori android.",
+   "asks": [
+    "Leggere le regole della community prima di scrivere: da qui non si sono potute leggere"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.reddit.com/r/AndroidGaming/",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Tra le comunità elencate è la più vicina al pubblico cercato.",
+   "source": "https://www.reddit.com/r/AndroidGaming/",
+   "read_on": "2026-12-22",
+   "checked": false
+  },
+  {
+   "id": "reddit_incremental_games",
+   "name": "r/incremental_games",
+   "kind": "community",
+   "when": "uscita",
+   "days": 0,
+   "only": "incremental",
+   "gives": "Commenti e primi giocatori: appassionati di giochi a crescita continua.",
+   "asks": [
+    "Leggere le regole della community prima di scrivere: da qui non si sono potute leggere"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://www.reddit.com/r/incremental_games/",
+   "platform": [
+    "android",
+    "ios",
+    "web"
+   ],
+   "chance": "media",
+   "why": "Adatta solo a quel genere.",
+   "source": "https://www.reddit.com/r/incremental_games/",
+   "read_on": "2026-12-22",
+   "checked": false
+  },
+  {
+   "id": "google_play_games_pc",
+   "name": "Google Play Games su PC",
+   "kind": "store",
+   "when": "dopo",
+   "days": 30,
+   "only": null,
+   "gives": "Lo stesso gioco Android giocabile anche su computer Windows, con spazi dedicati ai giochi per PC.",
+   "asks": [
+    "Gioco utilizzabile con mouse e tastiera",
+    "Nessun blocco dovuto a permessi o funzioni Google non supportate",
+    "Grafica OpenGL ES fino a 3.2 o Vulkan fino a 1.1",
+    "Attivazione in Play Console"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://developer.android.com/games/playgames/start",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Per un gioco nato su Steam mouse e tastiera sono già pronti, quindi il lavoro è poco. È un pubblico in più, non una vetrina garantita.",
+   "source": "https://developer.android.com/games/playgames/start",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_play_pass",
+   "name": "Google Play Pass",
+   "kind": "store",
+   "when": "dopo",
+   "days": 60,
+   "only": "paid",
+   "gives": "Ingresso nel catalogo in abbonamento di Google, con compensi calcolati in base al valore dato dagli abbonati.",
+   "asks": [
+    "Manifestare interesse (la pagina dice che tutti possono farlo)",
+    "Sbloccare tutto il contenuto per gli abbonati",
+    "Controllo della licenza o degli acquisti di Google"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": null,
+   "platform": [
+    "android"
+   ],
+   "chance": "bassa",
+   "why": "È una selezione curata e nel 2026 Google cita come esempi giochi indipendenti già famosi. A marzo 2026 Google ha annunciato una candidatura direttamente in Play Console entro l’anno: controllare lì, perché il collegamento al modulo non era leggibile sulla pagina pubblica.",
+   "source": "https://google.play/business/programs/googleplaypass/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_premium_sales",
+   "name": "Google Play: Sconti stagionali per giochi a pagamento",
+   "kind": "store",
+   "when": "dopo",
+   "days": 90,
+   "only": "paid",
+   "gives": "Possibile evidenza sul Play Store durante i saldi stagionali; gli sconti possono anche generare un avviso a chi ha messo il gioco nella lista dei desideri.",
+   "asks": [
+    "Creare lo sconto in Play Console",
+    "Nome e identificativo del gioco",
+    "Percentuale di sconto",
+    "Date di inizio e fine",
+    "Mercati scelti"
+   ],
+   "cost": "gratis (si rinuncia a parte del prezzo)",
+   "deadline": null,
+   "url": "https://forms.gle/S7JFvLvAWMjidws58",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Riguarda solo i giochi a pagamento, che sono meno numerosi, e il modulo è molto breve: adatto ai giochi portati da Steam. Google guarda però qualità, risultati passati e forza dello sconto. Il calendario 2027 non è ancora pubblicato.",
+   "source": "https://google.play/business/guides/featuring/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "google_promotional_content",
+   "name": "Google Play: Contenuti promozionali (ex LiveOps)",
+   "kind": "store",
+   "when": "dopo",
+   "days": 30,
+   "only": null,
+   "gives": "Schede con eventi, offerte e grandi aggiornamenti sulla pagina del gioco.",
+   "asks": [
+    "Contenuto nuovo e visibile anche dentro il gioco",
+    "Testi e immagini",
+    "Per la vetrina: almeno 40.000 dollari al mese di spesa dei giocatori per 3 mesi, o soglie di utenti nell’ordine di 1,6 milioni"
+   ],
+   "cost": "gratis",
+   "deadline": null,
+   "url": "https://google.play/business/programs/promotionalcontent/",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "L’uso di base è alla portata e aiuta chi già visita la pagina o ha il gioco; non aspettarsi molti giocatori nuovi, perché le soglie per la vetrina sono fuori portata. Verificare in Play Console che la funzione sia visibile.",
+   "source": "https://google.play/business/guides/premium-growth-tools/",
+   "read_on": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "samsung_galaxy_store",
+   "name": "Samsung Galaxy Store",
+   "kind": "store",
+   "when": "dopo",
+   "days": 30,
+   "only": null,
+   "gives": "Secondo negozio Android sui telefoni Samsung, con preregistrazione, sconti e richiesta di articolo dedicato.",
+   "asks": [
+    "Account venditore",
+    "Versione a 64 bit e livello Android richiesto",
+    "Consigliato un nome di pacchetto diverso da quello di Google Play",
+    "Richiesta dalla scheda Promozione app del portale venditori"
+   ],
+   "cost": "nessun costo di iscrizione; Samsung trattiene il 20% delle vendite",
+   "deadline": null,
+   "url": "https://seller.samsungapps.com/",
+   "platform": [
+    "android"
+   ],
+   "chance": "media",
+   "why": "Pubblicare è gratuito e c’è meno folla che su Google Play. Gli articoli in evidenza però sono visibili solo negli Stati Uniti e in Corea del Sud, quindi non contare su un effetto in Italia.",
+   "source": "https://developer.samsung.com/galaxy-store/faq.html",
+   "read_on": "2026-12-22",
+   "checked": true
+  }
+ ]
+}
